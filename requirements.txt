@@ -1,0 +1,14 @@
+Requirements:
+1) install python3
+2) install mysql database
+3) create html files login.html,dashboard.html,report.html
+4) create virtual environment
+5) run the app in virtual env.
+6) install nginx service.
+7) configure gunicorn service and name  a service like mobile_court.service
+8) start the service mobile_court.service
+9) configure the nginx service
+10) allowr ports in firewall
+11)set permission in files.
+12) star the nginx service.
+13) open the ip in the browser and see the web portal.

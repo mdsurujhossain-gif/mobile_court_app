@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রিপোর্ট আর্কাইভ | মোবাইল কোর্ট ম্যানেজমেন্ট</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .table-container { background: white; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .table thead { background-color: #198754; color: white; }
+        .filter-card { border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .btn-search { font-weight: bold; }
+
+        /* প্রিন্ট করার জন্য স্পেশাল CSS */
+        @media print {
+            .navbar, .filter-card, .btn-print, .btn-download, footer, .d-print-none {
+                display: none !important;
+            }
+            body { background-color: white !important; margin: 0; padding: 0; }
+            .container { width: 100% !important; max-width: 100% !important; box-shadow: none !important; }
+            table { width: 100% !important; border-collapse: collapse; }
+            th, td { border: 1px solid #000 !important; padding: 8px; font-size: 10pt; }
+            .print-header { display: block !important; text-align: center; margin-bottom: 20px; }
+        }
+
+        .print-header { display: none; }
+        .btn-print {
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .btn-download {
+            background-color: #198754;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+        }
+        .btn-download:hover {
+            background-color: #157347;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-success shadow-sm mb-4">
+    <div class="container d-flex align-items-center">
+
+        <div class="d-none d-md-block" style="width: 120px;"></div>
+
+        <span class="navbar-brand mb-0 h1 mx-auto text-center">নওগাঁ জেলা প্রশাসন - মোবাইল কোর্ট রিপোর্ট</span>
+
+        <div style="width: 120px;" class="text-end">
+            <a href="/dashboard" class="btn btn-outline-light btn-sm">ড্যাশবোর্ডে ফিরুন</a>
+        </div>
+
+    </div>
+</nav>
+
+    <div class="container">
+        <div class="card filter-card p-4 mb-4 bg-white">
+            <form method="GET" action="/report" class="row g-3 align-items-end">
+                <div class="col-md-2">
+                    <label class="form-label fw-bold text-dark small">বিভাগ</label>
+                    <select name="filter_division" class="form-select border-success">
+                        <option value="">সকল বিভাগ</option>
+                        {% for div in division %}
+                            <option value="{{ div }}" {% if request.args.get('filter_division') == div %}selected{% endif %}>{{ div }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-bold text-dark small">জেলা</label>
+                    <select name="filter_district" class="form-select border-success">
+                        <option value="">সকল জেলা</option>
+                        {% for dist in district %}
+                            <option value="{{ dist }}" {% if request.args.get('filter_district') == dist %}selected{% endif %}>{{ dist }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-bold text-dark small">উপজেলা</label>
+                    <select name="filter_upazila" class="form-select border-success">
+                        <option value="">সকল উপজেলা</option>
+                        {% for upa in upazilas %}
+                            <option value="{{ upa }}" {% if request.args.get('filter_upazila') == upa %}selected{% endif %}>{{ upa }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-bold text-dark small">মাস</label>
+                    <select name="filter_month" class="form-select border-success">
+                        <option value="">সকল মাস</option>
+                        {% for m in months %}
+                            <option value="{{ m }}" {% if request.args.get('filter_month') == m %}selected{% endif %}>{{ m }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-bold text-dark small">বছর</label>
+                    <input type="text" name="filter_year" class="form-control border-success" placeholder="২০২৬" maxlength="4" value="{{ request.args.get('filter_year', '') }}">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-success btn-search w-100 shadow-sm">সার্চ করুন</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-container p-3">
+            <div class="print-header">
+                <h3>জেলা প্রশাসন, নওগাঁ</h3>
+                <h5>মোবাইল কোর্ট প্রতিবেদন</h5>
+                <hr>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3 px-2">
+                <h5 class="text-success fw-bold mb-0">মোবাইল কোর্ট রেকর্ড তালিকা</h5>
+	<div class="btn-group">
+  <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="fas fa-download"></i> রিপোর্ট ডাউনলোড করুন
+  </button>
+  <ul class="dropdown-menu">
+    <li>
+        <a class="dropdown-item" href="{{ url_for('download_report', 
+            filter_division=request.args.get('filter_division'),
+            filter_district=request.args.get('filter_district'),
+            filter_upazila=request.args.get('filter_upazila'),
+            filter_month=request.args.get('filter_month'),
+            filter_year=request.args.get('filter_year')) }}">
+            <i class="far fa-file-excel text-success"></i> এক্সেল (CSV) ফরম্যাট
+        </a>
+    </li>
+    
+    <li>
+        <a class="dropdown-item" href="{{ url_for('download_pdf_report', 
+            filter_division=request.args.get('filter_division'),
+            filter_district=request.args.get('filter_district'),
+            filter_upazila=request.args.get('filter_upazila'),
+            filter_month=request.args.get('filter_month'),
+            filter_year=request.args.get('filter_year')) }}">
+            <i class="far fa-file-pdf text-danger"></i> পিডিএফ (PDF) ফরম্যাট
+        </a>
+    </li>
+  </ul>
+</div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover border">
+                    <thead class="text-center">
+                        <tr>
+                            <th>উপজেলা</th>
+                            <th>আইনের নাম</th>
+                            <th>কোর্ট</th>
+                            <th>মামলা</th>
+                            <th>জরিমানা</th>
+                            <th>কারাদণ্ড</th>
+                            <th>সময়কাল</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in records %}
+                        <tr>
+                            <td class="fw-bold">{{ r.upazila }}</td>
+                            <td class="small">{{ r.law_name }}</td>
+                            <td class="text-center">{{ r.court_count }}</td>
+                            <td class="text-center">{{ r.case_count }}</td>
+                            <td class="text-danger fw-bold text-end">{{ r.fine_amount }}/-</td>
+                            <td class="text-center text-primary fw-bold">{{ r.jail_count }} জন</td>
+                            <td class="text-muted text-center small">{{ r.month }}, {{ r.year }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-5">কোনো রেকর্ড পাওয়া যায়নি।</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center mt-5 mb-4 text-muted small d-print-none">
+        &copy; ২০২৬ | জেলা প্রশাসন নওগাঁ | কারিগরি সহযোগিতায় আইটি শাখা
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @font-face {
+            font-family: 'SolaimanLipi';
+            src: url('https://cdnjs.cloudflare.com/ajax/libs/solaimanlipi/1.0.0/SolaimanLipi.ttf');
+        }
+        body {
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h2 {
+            margin: 0;
+            color: #198754;
+        }
+        .filter-info {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-bottom: 2px solid #198754;
+            background-color: #f9f9f9;
+        }
+        .filter-table {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .filter-table td {
+            padding: 5px;
+            font-size: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+        }
+        th {
+            background-color: #198754;
+            color: white;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 10px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>জেলা প্রশাসন, নওগাঁ</h2>
+        <h3>মোবাইল কোর্ট প্রতিবেদন</h3>
+    </div>
+
+    <div class="filter-info">
+        <table class="filter-table">
+            <tr>
+                <td><strong>বিভাগ:</strong> {{ f_division }}</td>
+                <td><strong>জেলা:</strong> {{ f_district }}</td>
+                <td><strong>উপজেলা:</strong> {{ f_upazila }}</td>
+            </tr>
+            <tr>
+                <td><strong>মাস:</strong> {{ f_month }}</td>
+                <td><strong>বছর:</strong> {{ f_year }}</td>
+                <td></td>
+            </tr>
+        </table>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ক্রমিক</th>
+                <th>উপজেলা</th>
+                <th>আইনের নাম</th>
+                <th>কোর্ট</th>
+                <th>মামলা</th>
+                <th>জরিমানা</th>
+                <th>কারাদণ্ড</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in records %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ r.upazila }}</td>
+                <td>{{ r.law_name }}</td>
+                <td>{{ r.court_count }}</td>
+                <td>{{ r.case_count }}</td>
+                <td style="color: #d63384;">{{ r.fine_amount }}/-</td>
+                <td>{{ r.jail_count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <p>&copy; ২০২৬ | জেলা প্রশাসন নওগাঁ | এটি একটি সিস্টেম জেনারেটেড রিপোর্ট</p>
+    </div>
+</body>
+</html>
