@@ -1,8 +1,9 @@
 import os
 import io
 import csv
-import pdfkit
+from pdfkit import pdfkit
 from datetime import timedelta
+from datetime import datetime
 from flask import Flask, render_template, request, redirect, url_for, flash, session, Response
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
@@ -77,9 +78,11 @@ class CourtRecord(db.Model):
     case_count = db.Column(db.String(20))
     fine_amount = db.Column(db.String(50))
     jail_count = db.Column(db.String(20))
-    month = db.Column(db.String(20))
-    year = db.Column(db.String(20))
+    court_location = db.Column(db.String(255))
     accused_info = db.Column(db.Text)  # আসামীর তথ্যের জন্য নতুন কলাম
+    jail_duration = db.Column(db.Text)
+    court_date = db.Column(db.Date) # নতুন কলাম
+
 
 # --- ডিফল্ট ডাটা ---
 LAWS = [
@@ -99,6 +102,7 @@ LAWS = [
 "ক্যান্টনমেন্ট আইন,২০১৮",
 "মহাসড়ক আইন,২০২১",
 "বন আইন,১৯২৭",
+"শব্দ দূষণ নিয়ন্ত্রণ বিধিমালা ২০২৫",
 "বাল্যবিবাহ নিরোধ আইন,২০১৭",
 "সর্বসাধারণের বিনোদনের স্থান আইন,১৯৩৩",
 "পেট্রোলিয়াম আইন,২০১৬",
@@ -210,14 +214,39 @@ UPAZILAS = ["নওগাঁ সদর", "বদলগাছী", "আত্র�
 MONTHS = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"]
 
 # সংখ্যাকে বাংলায় রূপান্তর করার ফাংশন
-def convert_to_bn(input_str):
-    if input_str is None or str(input_str).strip() == "": 
-        return "০"
-    input_str = str(input_str).strip()
-    en_digits = "0123456789"
-    bn_digits = "০১২৩৪৫৬৭৮৯"
-    mapping = str.maketrans(en_digits, bn_digits)
-    return input_str.translate(mapping)
+def convert_to_bn(number):
+    if number is None:
+        return ""
+    # সংখ্যাটি স্ট্রিং এ রূপান্তর করা
+    number_str = str(number)
+    
+    # ইংরেজি ও বাংলা সংখ্যার ম্যাপ
+    en_to_bn = {
+        '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪',
+        '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯'
+    }
+    
+    result = ""
+    for char in number_str:
+        if char in en_to_bn:
+            result += en_to_bn[char]
+        else:
+            result += char # যদি আগে থেকেই বাংলা থাকে তবে তা அப்படியே থাকবে
+    return result
+
+@app.template_filter('format_date_bn')
+
+def format_date_bn(value):
+    if value is None:
+        return ""
+    # যদি এটি ডেট অবজেক্ট হয় তবে স্ট্রিং এ রূপান্তর
+    if hasattr(value, 'strftime'):
+        value = value.strftime('%d-%m-%Y')
+    
+    return convert_to_bn(value)
+
+# টেমপ্লেটে ব্যবহারের জন্য এটি যুক্ত করুন (render_template এর আগে)
+app.jinja_env.filters['format_date_bn'] = format_date_bn
 
 # --- রুটসমূহ ---
 
@@ -257,18 +286,20 @@ def login():
 @login_required
 def dashboard():
     if request.method == 'POST':
+        date_str = request.form.get('court_date') # '2026-06-03' ফরম্যাটে আসবে
         new_record = CourtRecord(
             division=request.form.get('division'),
             district=request.form.get('district'),
             upazila=request.form.get('upazila'),
+            court_location=request.form.get('court_location'),
             law_name=request.form.get('law_name'),
             court_count=convert_to_bn(request.form.get('court_count')),
             case_count=convert_to_bn(request.form.get('case_count')),
             fine_amount=convert_to_bn(request.form.get('fine_amount')),
             jail_count=convert_to_bn(request.form.get('jail_count')),
             accused_info=request.form.get('accused_info'), # নতুন ইনপুট
-            month=request.form.get('month'),
-            year=convert_to_bn(request.form.get('year'))
+            jail_duration = request.form.get('jail_duration'), # নতুন ইনপুট
+           court_date=datetime.strptime(date_str, '%Y-%m-%d').date() # স্ট্রিং থেকে ডেট অবজে
         )
         db.session.add(new_record)
         db.session.commit()
@@ -289,28 +320,49 @@ def get_filtered_records(args):
     division = args.get('filter_division')
     district = args.get('filter_district')
     upazila = args.get('filter_upazila')
-    law	= args.get('filter_law')
-    accused=args.get('filter_accused_info')
+    law = args.get('filter_law')
+    accused = args.get('filter_accused_info')
+    location = args.get('filter_location')
+    jailed_duration=args.get('filter_jailed_duration')
+    
     query = CourtRecord.query
 
+    # মাসের ফিল্টার
     if month and month.strip() != "" and month != "সকল মাস":
-        query = query.filter(CourtRecord.month == month.strip())
-    if year_input and year_input.strip() != "":
-        search_year = convert_to_bn(year_input.strip())
-        query = query.filter(CourtRecord.year == search_year)
+        if month in MONTHS:
+            month_index = MONTHS.index(month) + 1
+            query = query.filter(db.extract('month', CourtRecord.court_date) == month_index)
+            
+    # বছরের ফিল্টার (বাংলা ও ইংরেজি উভয় সাপোর্ট করবে)
+    if year_input and year_input.strip() != "" and year_input != "সকল বছর":
+        # বাংলা সংখ্যাকে ইংরেজিতে রূপান্তর করার লজিক
+        bn_digits = "০১২৩৪৫৬৭৮৯"
+        en_digits = "0123456789"
+        trans = str.maketrans(bn_digits, en_digits)
+        en_year = year_input.translate(trans)
+        
+        query = query.filter(db.extract('year', CourtRecord.court_date) == en_year)
+
+    # অন্যান্য ফিল্টার
     if division and division != "সকল বিভাগ":
         query = query.filter(CourtRecord.division == division)
     if district and district != "সকল জেলা":
         query = query.filter(CourtRecord.district == district)
     if upazila and upazila != "সকল উপজেলা":
         query = query.filter(CourtRecord.upazila == upazila)
-    # নতুন যুক্ত করা আইনের ফিল্টার লজিক
-    if args.get('filter_law') and args.get('filter_law') != "সকল আইন":
+    if law and law != "সকল আইন":
         query = query.filter(CourtRecord.law_name == law)
-    if accused and accused != 'সকল আসামী':
+    if accused and accused.strip() != "":
         query = query.filter(CourtRecord.accused_info.contains(accused))
+    if location and location.strip() != "":
+        query = query.filter(CourtRecord.court_location.contains(location))
 
-    return query.all()
+    if jailed_duration and jailed_duration.strip() != "":
+        query = query.filter(CourtRecord.jail_duration.contains(jailed_duration))
+
+    
+
+    return query.order_by(CourtRecord.court_date.desc()).all()
 
 @app.route('/report')
 ##@login_required
@@ -372,19 +424,19 @@ def download_report():
 
     # ডেটা সারিগুলো যোগ করা
     for index, record in enumerate(records, start=1):
-        writer.writerow([
-            convert_to_bn(index),
-            record.division,
-            record.district,
-            record.upazila,
-            record.law_name,
-            record.court_count,
-            record.case_count,
-            record.fine_amount,
-            record.jail_count,
-            record.month,
-            record.year
-        ])
+     writer.writerow([
+        convert_to_bn(index),
+        record.division,
+        record.district,
+        record.upazila,
+        record.law_name,
+        record.court_count,
+        record.case_count,
+        record.fine_amount,
+        record.jail_count,
+        format_date_bn(record.court_date) if record.court_date else record.month,
+        record.court_date.year if record.court_date else record.year
+         ])
 
     output.seek(0)
 

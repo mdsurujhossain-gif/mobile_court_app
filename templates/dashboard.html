@@ -1,50 +1,50 @@
 <!DOCTYPE html>
 <html lang="bn">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ড্যাশবোর্ড | মোবাইল কোর্ট সিস্টেম নওগাঁ</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 </head>
+
 <body class="bg-light">
-	<nav class="navbar navbar-dark bg-success shadow-sm mb-4">
-    		<div class="container d-flex justify-content-between align-items-center">
-        	<!-- বাটনগুলোর সমান জায়গা বাম পাশে খালি রাখার জন্য একটি খালি ডিভ -->
-        	<div style="width: 150px;" class="d-none d-md-block"></div>
+    <nav class="navbar navbar-dark bg-success shadow-sm mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div style="width: 150px;" class="d-none d-md-block"></div>
+            <span class="navbar-brand mb-0 h1 text-center mx-auto">মোবাইল কোর্ট পোর্টাল নওগাঁ</span>
+            <div style="width: 150px;" class="text-end">
+                <a href="/report" class="btn btn-outline-light btn-sm">রিপোর্ট</a>
+                <a href="/logout" class="btn btn-danger btn-sm">লগআউট</a>
+            </div>
+        </div>
+    </nav>
 
-        	<!-- হেডলাইন যা এখন একদম মাঝে থাকবে -->
-        	<span class="navbar-brand mb-0 h1 text-center mx-auto">মোবাইল কোর্ট ড্যাশবোর্ড নওগাঁ</span>
-
-        	<!-- ডান পাশের বাটনগুলো -->
-        	<div style="width: 150px;" class="text-end">
-            		<a href="/report" class="btn btn-outline-light btn-sm">রিপোর্ট</a>
-            		<a href="/logout" class="btn btn-danger btn-sm">লগআউট</a>
-        		</div>
-    		</div>
-</nav>
     <div class="container">
         {% with messages = get_flashed_messages() %}
-          {% if messages %}
-            {% for message in messages %}
-              <div class="alert alert-info alert-dismissible fade show" role="alert">
-                {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-              </div>
-            {% endfor %}
-          {% endif %}
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
         {% endwith %}
 
         <div class="card border-0 shadow-sm">
-            <!-- এখানে text-center যোগ করা হয়েছে -->
             <div class="card-header bg-white py-3 text-center">
                 <h5 class="mb-0 text-success fw-bold">নতুন কোর্ট রেকর্ড এন্ট্রি</h5>
             </div>
             <div class="card-body p-4">
                 <form method="POST">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    
                     <div class="row">
+                        <!-- বিভাগ -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-bold">বিভাগ</label>
+                            <label class="form-label fw-bold" >বিভাগ<span class="text-danger">*</span></label>
                             <select name="division" class="form-select" required>
                                 {% for dv in division %}
                                 <option value="{{dv}}">{{dv}}</option>
@@ -52,8 +52,9 @@
                             </select>
                         </div>
 
+                        <!-- জেলা -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-bold">জেলা</label>
+                            <label class="form-label fw-bold">জেলা<span class="text-danger">*</span></label>
                             <select name="district" class="form-select" required>
                                 {% for dt in district %}
                                 <option value="{{dt}}">{{dt}}</option>
@@ -61,65 +62,71 @@
                             </select>
                         </div>
 
+                        <!-- উপজেলা (একই সারিতে বামে) -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-bold">উপজেলা</label>
-                            <select name="upazila" class="form-select" required>
+                            <label class="form-label fw-bold">উপজেলা<span class="text-danger">*</span></label>
+                            <select name="upazila" class="form-select border-success" required>
                                 {% for u in upazilas %}
                                 <option value="{{u}}">{{u}}</option>
                                 {% endfor %}
                             </select>
                         </div>
+
+                        <!-- আদালত পরিচালনার স্থান (একই সারিতে ডানে) -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-bold">আইনের নাম</label>
-                            <select name="law_name" class="form-select" required>
+                            <label class="form-label fw-bold text-dark">মোবাইল কোর্ট পরিচালনার স্থান<span class="text-danger">*</span></label>
+                            <input type="text" name="court_location" class="form-control border-success" required placeholder="স্থান উল্লেখ করুন" aria-required="">
+                        </div>  
+
+                        <!-- আইনের নাম (পুরো সারি জুড়ে) -->
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold">আইনের নাম<span class="text-danger">*</span></label>
+                            <select name="law_name" class="form-select border-success searchable-select" required>
+                                <option value="">আইন নির্বাচন করুন অথবা লিখে খুঁজুন...</option>
                                 {% for l in laws %}
                                 <option value="{{l}}">{{l}}</option>
                                 {% endfor %}
                             </select>
                         </div>
+
+                        <!-- কোর্টের সংখ্যা ও অন্যান্য সংখ্যাবাচক ফিল্ড সমূহ -->
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">কোর্টের সংখ্যা</label>
-                            <input type="number" name="court_count" class="form-control" min="0" required placeholder="ইংরেজিতে লিখুন">
+                            <label class="form-label">কোর্টের সংখ্যা<span class="text-danger">*</span></label>
+                            <input type="text" name="court_count" class="form-control" required placeholder="বাংলা বা ইংরেজি">
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">মামলার সংখ্যা</label>
-                            <input type="number" name="case_count" class="form-control" min="0" placeholder="ইংরেজিতে লিখুন">
+                            <label class="form-label">মামলার সংখ্যা<span class="text-danger">*</span></label>
+                            <input type="text" name="case_count" class="form-control" placeholder="বাংলা বা ইংরেজি">
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">জরিমানা (টাকা)</label>
-                            <input type="number" name="fine_amount" class="form-control"  min="0" placeholder="ইংরেজিতে লিখুন">
+                            <label class="form-label"> অর্থদণ্ড(টাকা)</label>
+                            <input type="text" name="fine_amount" class="form-control" placeholder="বাংলা বা ইংরেজি">
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">কারাদণ্ড (ব্যক্তি) সংখ্যা</label>
-                            <input type="number" name="jail_count" class="form-control"  min="0" placeholder="ইংরেজিতে লিখুন">
+                            <input type="text" name="jail_count" class="form-control" placeholder="বাংলা বা ইংরেজি" value="0">
                         </div>
-			<div class="row g-3 mt-2">
-    <div class="col-md-12">
-        <label class="form-label fw-bold text-dark">আসামীর তথ্য (নাম, পিতা/স্বামীর নাম এবং পূর্ণ ঠিকানা)</label>
-        <textarea name="accused_info" class="form-control border-success" rows="2" >  </textarea>
-    </div>
-</div>
 
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">মাস</label>
-<select name="month" class="form-select">
-                                {% for m in months %}<option value="{{m}}">{{m}}</option>{% endfor %}
-                            </select>
-
-<script>
-    // বর্তমান মাস বের করা (০-১১ ইনডেক্সে থাকে, তাই ১ যোগ করা হয়েছে)
-    const currentMonth = new Date().getMonth() + 1;
-    // ড্রপডাউন ভ্যালু সেট করা
-    document.getElementById('monthSelect').value = currentMonth;
-</script>
+                         <!-- কারাদণ্ডের মেয়াদ তথ্য -->
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold text-dark">কারাদণ্ডের মেয়াদ</label>
+                            <textarea name="jail_duration" class="form-control border-success" rows="2" placeholder="নামঃ         মেয়াদঃ"></textarea>
                         </div>
+
+                        <!-- আসামীর তথ্য -->
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold text-dark">আসামীর তথ্য (নাম, পিতা/স্বামীর নাম এবং পূর্ণ ঠিকানা)<span class="text-danger">*</span></label>
+                            <textarea name="accused_info" class="form-control border-success" rows="2" required></textarea>
+                        </div>
+
+                        <!-- মোবাইল কোর্ট পরিচালনার তারিখ -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">বছর</label>
-                            <input type="number" name="year" class="form-control" value="2026" required>
+                            <label class="form-label fw-bold">মোবাইল কোর্ট পরিচালনার তারিখ<span class="text-danger">*</span></label>
+                            <input type="date" name="court_date" id="court_date" class="form-control" required>
                         </div>
                     </div>
+
                     <hr>
-                    <!-- বাটনটি সেন্টারে করার জন্য text-center ডিভ ব্যবহার করা হয়েছে -->
                     <div class="text-center">
                         <button type="submit" class="btn btn-success px-5 shadow-sm">ডাটা সংরক্ষণ করুন</button>
                     </div>
@@ -129,5 +136,22 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // অটোমেটিক আজকের তারিখ সেট করা
+            document.getElementById('court_date').valueAsDate = new Date();
+
+            // Select2 অ্যাক্টিভেট করা
+            $('.searchable-select').select2({
+                placeholder: "আইনের নাম লিখে খুঁজুন...",
+                allowClear: true,
+                width: '100%'
+            });
+        });
+    </script>
 </body>
+
 </html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>লগইন | মোবাইল কোর্ট ম্যানেজমেন্ট নওগাঁ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #34495e;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box; /* padding এর কারণে ইনপুট যেন বক্সের বাইরে না যায় */
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #219150;
+        }
+        .flash-messages {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>নওগাঁ জেলা মোবাইল কোর্ট পোর্টাল লগইন</h2>
+
+    <!-- ফ্ল্যাশ মেসেজ দেখানোর জায়গা (ভুল পাসওয়ার্ড দিলে এখানে দেখাবে) -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('login') }}" method="POST">
+	<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-group">
+            <label for="username">ইউজারনেম</label>
+            <input type="text" id="username" name="username" placeholder="Username প্রবেশ করুন" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">পাসওয়ার্ড</label>
+            <input type="password" id="password" name="password" placeholder="Password প্রবেশ করুন" required>
+        </div>
+
+        <button type="submit">প্রবেশ করুন</button>
+    </form>
+    
+    <p style="margin-top: 20px; font-size: 12px; color: #7f8c8d;">
+        © ২০২৬ জেলা প্রশাসন, নওগাঁ
+    </p>
+</div>
+
+</body>
+</html>

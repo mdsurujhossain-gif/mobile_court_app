@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রিপোর্ট আর্কাইভ | মোবাইল কোর্ট ম্যানেজমেন্ট</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .table thead {
+            background-color: #198754;
+            color: white;
+        }
+
+        .filter-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* কন্টেইনারের বাইরে যাওয়া রোধ করতে */
+        .filter-row-custom {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        /* বড় স্ক্রিনে ফিল্ডগুলোর সাইজ সমন্বয় */
+        @media (min-width: 992px) {
+            .col-custom-small {
+                width: 10%;
+                flex: 0 0 auto;
+            }
+
+            .col-custom-mid {
+                width: 14%;
+                flex: 0 0 auto;
+            }
+
+            .col-custom-large {
+                width: 18%;
+                flex: 0 0 auto;
+            }
+        }
+
+        @media print {
+
+            .navbar,
+            .btn-search,
+            .btn-group,
+            footer,
+            .d-print-none {
+                display: none !important;
+            }
+
+            .d-none.d-print-block {
+                display: block !important;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            .filter-card form {
+                display: grid !important;
+                grid-template-columns: repeat(4, 1fr) !important;
+                gap: 10px !important;
+            }
+
+            .form-select,
+            .form-control {
+                border: none !important;
+                background: transparent !important;
+                font-size: 10pt !important;
+            }
+
+            body {
+                background-color: white !important;
+                margin: 0.5in !important;
+            }
+
+            table {
+                width: 100% !important;
+                border-collapse: collapse;
+            }
+
+            th,
+            td {
+                border: 1px solid #000 !important;
+                padding: 6px;
+                font-size: 9pt;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="d-none d-print-block text-center mb-4">
+        <h1 style="font-size: 24pt; font-weight: bold; color: #198754; margin-bottom: 5px;">
+            নওগাঁ জেলা প্রশাসন - মোবাইল কোর্ট রিপোর্ট
+        </h1>
+        <hr style="border: 1px solid #198754; opacity: 1;">
+    </div>
+
+    <nav class="navbar navbar-dark bg-success shadow-sm mb-4">
+        <div class="container d-flex align-items-center">
+            <div class="d-none d-md-block" style="width: 120px;"></div>
+            <span class="navbar-brand mb-0 h1 mx-auto text-center">নওগাঁ জেলা প্রশাসন - মোবাইল কোর্ট রিপোর্ট</span>
+            <div style="width: 120px;" class="text-end">
+                <a href="/dashboard" class="btn btn-outline-light btn-sm">ড্যাশবোর্ডে ফিরুন</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card filter-card p-4 mb-4 bg-white">
+            <form method="GET" action="/report" class="filter-row-custom">
+
+                <div class="col-custom-small">
+                    <label class="form-label fw-bold text-dark small">বিভাগ</label>
+                    <select name="filter_division" class="form-select border-success searchable-select">
+                        <option value="">সকল বিভাগ</option>
+                        {% for div in division %}
+                        <option value="{{ div }}" {% if request.args.get('filter_division')==div %}selected{% endif %}>
+                            {{ div }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-custom-small">
+                    <label class="form-label fw-bold text-dark small">জেলা</label>
+                    <select name="filter_district" class="form-select border-success searchable-select">
+                        <option value="">সকল জেলা</option>
+                        {% for dist in district %}
+                        <option value="{{ dist }}" {% if request.args.get('filter_district')==dist %}selected{% endif
+                            %}>{{ dist }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-custom-mid">
+                    <label class="form-label fw-bold text-dark small">উপজেলা</label>
+                    <select name="filter_upazila" class="form-select border-success searchable-select">
+                        <option value="">সকল উপজেলা</option>
+                        {% for upa in upazilas %}
+                        <option value="{{ upa }}" {% if request.args.get('filter_upazila')==upa %}selected{% endif %}>{{
+                            upa }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-custom-large">
+                    <label class="form-label fw-bold text-dark small">আইনের নাম</label>
+                    <select name="filter_law" class="form-select border-success searchable-select">
+                        <option value="">সকল আইন</option>
+                        {% for law in laws %}
+                        <option value="{{ law }}" {% if request.args.get('filter_law')==law %}selected{% endif %}>{{ law
+                            }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-custom-small">
+                    <label class="form-label fw-bold text-dark small">মাস</label>
+                    <select name="filter_month" class="form-select border-success searchable-select">
+                        <option value="">সকল মাস</option>
+                        {% for m in months %}
+                        <option value="{{ m }}" {% if request.args.get('filter_month')==m %}selected{% endif %}>{{ m }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-custom-small">
+                    <label class="form-label fw-bold text-dark small">বছর</label>
+                    <input type="text" name="filter_year" class="form-control border-success" maxlength="4"
+                        value="{{ request.args.get('filter_year', '') }}">
+                </div>
+
+                {# শুধুমাত্র লগইন করা ইউজাররা এই সার্চ বক্সটি দেখতে পারবে #}
+                {% if current_user.is_authenticated %}
+                <div class="col-custom-mid">
+                    <label class="form-label fw-bold text-dark small">আসামীর তথ্য</label>
+                    <input type="text" name="filter_accused_info" class="form-control border-success" maxlength="30"
+                        value="{{ request.args.get('filter_accused_info', '') }}">
+                </div>
+                {% endif %}
+
+                <div class="col-custom-small" style="flex-grow: 1;">
+                    <button type="submit" class="btn btn-success btn-search w-100 shadow-sm">সার্চ করুন</button>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="table-container p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3 px-2">
+                <h5 class="text-success fw-bold mb-0">মোবাইল কোর্ট রেকর্ড তালিকা</h5>
+
+                <div class="btn-group d-print-none">
+                    <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <i class="fas fa-download me-1"></i> রিপোর্ট ডাউনলোড করুন
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="{{ url_for('download_report', **request.args) }}">
+                                <i class="fas fa-file-excel text-success me-2"></i> এক্সেল (CSV) ফরম্যাট
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#" onclick="window.print(); return false;">
+                                <i class="fas fa-file-pdf text-danger me-2"></i> পিডিএফ/প্রিন্ট
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover border">
+                    <thead class="text-center">
+                        <tr>
+                            <th>উপজেলা</th>
+                            <th>আইনের নাম</th>
+                            <th>কোর্ট</th>
+                            <th>মামলা</th>
+                            <th>জরিমানা</th>
+                            <th>কারাদণ্ড</th>
+                            <th>সময়কাল</th>
+                            {# লগইন থাকলে হেডার দেখাবে #}
+                            {% if current_user.is_authenticated %}
+                            <th>আসামীর তথ্য</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in records %}
+                        <tr>
+                            <td class="fw-bold">{{ r.upazila }}</td>
+                            <td class="small">{{ r.law_name }}</td>
+                            <td class="text-center">{{ r.court_count }}</td>
+                            <td class="text-center">{{ r.case_count }}</td>
+                            <td class="text-danger fw-bold text-end">{{ r.fine_amount }}/-</td>
+                            <td class="text-center text-primary fw-bold">{{ r.jail_count }} জন</td>
+                            <td class="text-muted text-center small">{{ r.month }}, {{ r.year }}</td>
+                            
+                            {# লগইন থাকলে হেডার দেখাবে #}
+                            {% if current_user.is_authenticated %}
+                            <td class="text-center text-primary fw-bold">{{ r.accused_info }}</td>
+                             {% endif %} 
+
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-5">কোনো রেকর্ড পাওয়া যায়নি।</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center mt-5 mb-4 text-muted small d-print-none">
+        &copy; ২০২৬ | জেলা প্রশাসন নওগাঁ | কারিগরি সহযোগিতায় আইসিটি শাখা
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('.searchable-select').select2({
+                placeholder: "খুঁজুন...",
+                allowClear: true,
+                width: '100%'
+            });
+        });
+
+        window.onbeforeprint = function () {
+            $('.searchable-select').select2('destroy');
+        };
+        window.onafterprint = function () {
+            $('.searchable-select').select2({ width: '100%' });
+        };
+    </script>
+</body>
+
+</html>

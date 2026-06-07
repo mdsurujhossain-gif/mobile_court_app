@@ -163,6 +163,12 @@
                     </select>
                 </div>
 
+                <div class="col-custom-mid">
+                    <label class="form-label fw-bold text-dark small">মোবাইল কোর্ট পরিচালনার স্থান</label>
+                    <input type="text" name="filter_location" class="form-control border-success"
+                        placeholder="স্থান লিখে খুঁজুন" value="{{ request.args.get('filter_location', '') }}">
+                </div>
+
                 <div class="col-custom-large">
                     <label class="form-label fw-bold text-dark small">আইনের নাম</label>
                     <select name="filter_law" class="form-select border-success searchable-select">
@@ -236,33 +242,46 @@
                     <thead class="text-center">
                         <tr>
                             <th>উপজেলা</th>
+                            <th>মোবাইল কোর্ট পরিচালনার স্থান</th>
+                            <th>মোবাইল কোর্ট পরিচালনার তারিখ</th>
                             <th>আইনের নাম</th>
-                            <th>কোর্ট</th>
-                            <th>মামলা</th>
-                            <th>জরিমানা</th>
-                            <th>কারাদণ্ড</th>
-                            <th>সময়কাল</th>
+                            <th>কোর্ট সংখ্যা</th>
+                            <th>মামলা সংখ্যা</th>
                             {# লগইন থাকলে হেডার দেখাবে #}
                             {% if current_user.is_authenticated %}
                             <th>আসামীর তথ্য</th>
+                            <th>কারাদণ্ডের মেয়াদ</th>
                             {% endif %}
+                            <th>অর্থদণ্ড(টাকা)</th>
+                            <th>কারাদণ্ড সংখ্যা</th>
+                            
+                            
                         </tr>
                     </thead>
                     <tbody>
                         {% for r in records %}
                         <tr>
                             <td class="fw-bold">{{ r.upazila }}</td>
+                            <td class="fw-bold">{{ r.court_location }}</td>
+                            <td class="text-muted text-center small">
+                                {% if r.court_date %}
+                                {{ r.court_date | format_date_bn }}
+                                {% else %}
+                                {{ r.month }}, {{ r.year }}
+                                {% endif %}
+                            </td>
                             <td class="small">{{ r.law_name }}</td>
                             <td class="text-center">{{ r.court_count }}</td>
                             <td class="text-center">{{ r.case_count }}</td>
-                            <td class="text-danger fw-bold text-end">{{ r.fine_amount }}/-</td>
-                            <td class="text-center text-primary fw-bold">{{ r.jail_count }} জন</td>
-                            <td class="text-muted text-center small">{{ r.month }}, {{ r.year }}</td>
-                            
                             {# লগইন থাকলে হেডার দেখাবে #}
                             {% if current_user.is_authenticated %}
                             <td class="text-center text-primary fw-bold">{{ r.accused_info }}</td>
-                             {% endif %} 
+                            <td class="text-center text-primary fw-bold">{{ r.jail_duration }}</td>
+                            {% endif %}
+                            <td class="text-danger fw-bold text-end">{{ r.fine_amount }}</td>
+                            <td class="text-center text-primary fw-bold">{{ r.jail_count }}</td>
+                            
+                            
 
                         </tr>
                         {% else %}
@@ -271,6 +290,62 @@
                         </tr>
                         {% endfor %}
                     </tbody>
+                    <tfoot style="background-color: #e9f7ef; border-top: 2px solid #198754;">
+                        <tr class="text-center">
+                            <td></td>
+
+                            <td class="text-end fw-bold">সর্বমোট:</td>
+
+                            <td>
+                                {% set total_courts = namespace(value=0) %}
+                                {% for r in records %}
+                                {% set val =
+                                r.court_count|string|replace('০','0')|replace('১','1')|replace('২','2')|replace('৩','3')|replace('৪','4')|replace('৫','5')|replace('৬','6')|replace('৭','7')|replace('৮','8')|replace('৯','9')|int
+                                %}
+                                {% set total_courts.value = total_courts.value + val %}
+                                {% endfor %}
+                                {{ total_courts.value | format_date_bn }}
+                            </td>
+
+                            <td>
+                                {% set total_cases = namespace(value=0) %}
+                                {% for r in records %}
+                                {% set val =
+                                r.case_count|string|replace('০','0')|replace('১','1')|replace('২','2')|replace('৩','3')|replace('৪','4')|replace('৫','5')|replace('৬','6')|replace('৭','7')|replace('৮','8')|replace('৯','9')|int
+                                %}
+                                {% set total_cases.value = total_cases.value + val %}
+                                {% endfor %}
+                                {{ total_cases.value | format_date_bn }}
+                            </td>
+
+                            <td class="text-end">
+                                {% set total_fine = namespace(value=0) %}
+                                {% for r in records %}
+                                {% set val =
+                                r.fine_amount|string|replace('০','0')|replace('১','1')|replace('২','2')|replace('৩','3')|replace('৪','4')|replace('৫','5')|replace('৬','6')|replace('৭','7')|replace('৮','8')|replace('৯','9')|int
+                                %}
+                                {% set total_fine.value = total_fine.value + val %}
+                                {% endfor %}
+                                {{ total_fine.value | format_date_bn }}
+                            </td>
+
+                            <td>
+                                {% set total_jail = namespace(value=0) %}
+                                {% for r in records %}
+                                {% set val =
+                                r.jail_count|string|replace('০','0')|replace('১','1')|replace('২','2')|replace('৩','3')|replace('৪','4')|replace('৫','5')|replace('৬','6')|replace('৭','7')|replace('৮','8')|replace('৯','9')|int
+                                %}
+                                {% set total_jail.value = total_jail.value + val %}
+                                {% endfor %}
+                                {{ total_jail.value | format_date_bn }} জন
+                            </td>
+
+                            <td></td>
+                            {% if current_user.is_authenticated %}
+                            <td></td>
+                            {% endif %}
+                        </tr>
+                    </tfoot>
                 </table>
             </div>
         </div>
