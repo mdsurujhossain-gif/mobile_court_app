@@ -43,7 +43,7 @@
                     
                     <div class="row">
                         <!-- বিভাগ -->
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-3 mb-3">
                             <label class="form-label fw-bold" >বিভাগ<span class="text-danger">*</span></label>
                             <select name="division" class="form-select" required>
                                 {% for dv in division %}
@@ -53,7 +53,7 @@
                         </div>
 
                         <!-- জেলা -->
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-3 mb-3">
                             <label class="form-label fw-bold">জেলা<span class="text-danger">*</span></label>
                             <select name="district" class="form-select" required>
                                 {% for dt in district %}
@@ -63,7 +63,7 @@
                         </div>
 
                         <!-- উপজেলা (একই সারিতে বামে) -->
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-3 mb-3">
                             <label class="form-label fw-bold">উপজেলা<span class="text-danger">*</span></label>
                             <select name="upazila" class="form-select border-success" required>
                                 {% for u in upazilas %}
@@ -73,13 +73,18 @@
                         </div>
 
                         <!-- আদালত পরিচালনার স্থান (একই সারিতে ডানে) -->
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-3 mb-3">
                             <label class="form-label fw-bold text-dark">মোবাইল কোর্ট পরিচালনার স্থান<span class="text-danger">*</span></label>
                             <input type="text" name="court_location" class="form-control border-success" required placeholder="স্থান উল্লেখ করুন" aria-required="">
                         </div>  
 
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold text-dark">এক্সিকিউটিভ ম্যাজিস্ট্রেটের তথ্য<span class="text-danger">*</span></label>
+                            <input type="text" name="magistrate_info" class="form-control border-success" required placeholder="নামঃ   আই,ডিঃ" aria-required="">
+                        </div> 
+
                         <!-- আইনের নাম (পুরো সারি জুড়ে) -->
-                        <div class="col-md-12 mb-3">
+                        <div class="col-md-3 mb-3">
                             <label class="form-label fw-bold">আইনের নাম<span class="text-danger">*</span></label>
                             <select name="law_name" class="form-select border-success searchable-select" required>
                                 <option value="">আইন নির্বাচন করুন অথবা লিখে খুঁজুন...</option>
@@ -108,19 +113,24 @@
                         </div>
 
                          <!-- কারাদণ্ডের মেয়াদ তথ্য -->
-                        <div class="col-md-12 mb-3">
+                        <div class="col-md-3 mb-3">
                             <label class="form-label fw-bold text-dark">কারাদণ্ডের মেয়াদ</label>
                             <textarea name="jail_duration" class="form-control border-success" rows="2" placeholder="নামঃ         মেয়াদঃ"></textarea>
                         </div>
 
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold text-dark">আপিল আদালতের তথ্য</label>
+                            <textarea name="appeal_info" class="form-control border-success" rows="2"></textarea>
+                        </div>
+
                         <!-- আসামীর তথ্য -->
-                        <div class="col-md-12 mb-3">
-                            <label class="form-label fw-bold text-dark">আসামীর তথ্য (নাম, পিতা/স্বামীর নাম এবং পূর্ণ ঠিকানা)<span class="text-danger">*</span></label>
-                            <textarea name="accused_info" class="form-control border-success" rows="2" required></textarea>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold text-dark">আসামীর তথ্য<span class="text-danger">*</span></label>
+                            <textarea name="accused_info" class="form-control border-success" rows="2" required placeholder="নাম,জাতীয় পরিচয় পত্র, পিতা-মাতা/স্বামীর নাম এবং পূর্ণ ঠিকানা"></textarea>
                         </div>
 
                         <!-- মোবাইল কোর্ট পরিচালনার তারিখ -->
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-3 mb-3">
                             <label class="form-label fw-bold">মোবাইল কোর্ট পরিচালনার তারিখ<span class="text-danger">*</span></label>
                             <input type="date" name="court_date" id="court_date" class="form-control" required>
                         </div>
