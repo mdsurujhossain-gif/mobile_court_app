@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাডমিন প্যানেল | মোবাইল কোর্ট নওগাঁ</title>
+    <style>
+        @import url('https://fonts.maateen.me/solaiman-lipi/font.css');
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --green-deep: #1a6b3a;
+            --green-mid:  #27ae60;
+            --green-soft: #d4edda;
+            --gold:       #c9a84c;
+            --ink:        #1c2b1e;
+            --muted:      #5a6b5c;
+            --surface:    #f7f9f7;
+            --white:      #ffffff;
+            --border:     #d0dbd2;
+            --shadow:     rgba(26, 107, 58, 0.13);
+            --danger:     #e74c3c;
+            --danger-soft:#fdecea;
+        }
+
+        body {
+            font-family: 'SolaimanLipi', 'Noto Sans Bengali', Arial, sans-serif;
+            font-size: 14px;
+            background: var(--surface);
+            min-height: 100vh;
+        }
+
+        /* ── Topbar ── */
+        .topbar {
+            background: linear-gradient(135deg, var(--green-deep), #0f4225);
+            color: #fff;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px var(--shadow);
+        }
+        .topbar-title { font-size: 1.1rem; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+        .topbar-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+        .topbar-links a:hover { color: var(--gold); }
+
+        /* ── Container ── */
+        .container { max-width: 1000px; margin: 32px auto; padding: 0 20px; }
+
+        /* ── Flash messages ── */
+        .flash { border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 0.85rem; }
+        .flash.success { background: var(--green-soft); border-left: 4px solid var(--green-mid); color: #155724; }
+        .flash.danger  { background: var(--danger-soft); border-left: 4px solid var(--danger); color: #721c24; }
+
+        /* ── Card ── */
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 16px var(--shadow);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+        .card-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--green-deep);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--green-soft);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ── Form grid ── */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { font-size: 0.82rem; font-weight: bold; color: var(--ink); }
+        input[type="text"], input[type="password"] {
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: var(--green-mid);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(39,174,96,0.12);
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .checkbox-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--green-mid); cursor: pointer; }
+        .checkbox-row label { font-weight: normal; cursor: pointer; }
+
+        /* ── Buttons ── */
+        .btn {
+            padding: 10px 20px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+        .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+        .btn-primary { background: linear-gradient(135deg, var(--green-mid), var(--green-deep)); color: #fff; box-shadow: 0 3px 10px var(--shadow); }
+        .btn-danger  { background: var(--danger); color: #fff; }
+        .btn-warning { background: var(--gold); color: #fff; }
+        .btn-sm { padding: 7px 14px; font-size: 0.8rem; }
+
+        /* ── Users table ── */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        th {
+            background: var(--green-deep);
+            color: #fff;
+            padding: 12px 14px;
+            text-align: right;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        th:first-child { border-radius: 8px 0 0 0; text-align: center; }
+        th:last-child  { border-radius: 0 8px 0 0; }
+        td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--ink);
+            vertical-align: middle;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: var(--surface); }
+        td:first-child { text-align: center; color: var(--muted); }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .badge-admin   { background: #fff3cd; color: #856404; border: 1px solid #ffc107; }
+        .badge-user    { background: var(--green-soft); color: var(--green-deep); border: 1px solid var(--green-mid); }
+
+        /* ── Modal ── */
+        .modal-overlay {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 28px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        .modal-title { font-weight: bold; color: var(--ink); margin-bottom: 16px; font-size: 1rem; }
+        .modal-actions { display: flex; gap: 10px; margin-top: 18px; justify-content: flex-end; }
+        .btn-ghost { background: var(--surface); color: var(--muted); border: 1.5px solid var(--border); }
+
+        @media (max-width: 640px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .topbar { flex-direction: column; gap: 10px; text-align: center; }
+            .topbar-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+            .topbar-links a { margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="topbar-title">⚙️ সুপার অ্যাডমিন প্যানেল</div>
+    <div class="topbar-links">
+        <a href="{{ url_for('dashboard') }}">📋 ড্যাশবোর্ড</a>
+        <a href="{{ url_for('change_password') }}">🔑 পাসওয়ার্ড পরিবর্তন</a>
+        <a href="{{ url_for('logout') }}">🚪 লগআউট</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="flash {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- নতুন ইউজার তৈরি -->
+    <div class="card">
+        <div class="card-title">➕ নতুন ইউজার তৈরি করুন</div>
+        <form action="{{ url_for('admin_create_user') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="new_username">ইউজারনেম</label>
+                    <input type="text" id="new_username" name="username" placeholder="ইউজারনেম লিখুন" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="new_password">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+                    <input type="password" id="new_password" name="password" placeholder="পাসওয়ার্ড লিখুন" required autocomplete="new-password">
+                </div>
+                <div class="form-group full">
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="is_super_admin" name="is_super_admin">
+                        <label for="is_super_admin">সুপার অ্যাডমিন হিসেবে তৈরি করুন (এই ইউজার অ্যাডমিন প্যানেল ব্যবহার করতে পারবেন)</label>
+                    </div>
+                </div>
+                <div class="form-group full">
+                    <button type="submit" class="btn btn-primary">✅ ইউজার তৈরি করুন</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- ইউজার তালিকা -->
+    <div class="card">
+        <div class="card-title">👥 সকল ইউজার (মোট: {{ users|length }} জন)</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>ইউজারনেম</th>
+                        <th>ভূমিকা</th>
+                        <th>পাসওয়ার্ড পরিবর্তন</th>
+                        <th>মুছে ফেলুন</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.id }}</td>
+                        <td>
+                            {{ u.username }}
+                            {% if u.id == current_user.id %}
+                                <span style="font-size:0.73rem; color:var(--muted);">(আপনি)</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if u.is_super_admin %}
+                                <span class="badge badge-admin">⭐ সুপার অ্যাডমিন</span>
+                            {% else %}
+                                <span class="badge badge-user">সাধারণ ইউজার</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button class="btn btn-warning btn-sm" onclick="openPasswordModal({{ u.id }}, '{{ u.username }}')">
+                                🔑 পাসওয়ার্ড বদলান
+                            </button>
+                        </td>
+                        <td>
+                            {% if u.id != current_user.id %}
+                            <form action="{{ url_for('admin_delete_user', user_id=u.id) }}" method="POST"
+                                  onsubmit="return confirm('সত্যিই &quot;{{ u.username }}&quot; ইউজারটি মুছে ফেলবেন?')">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-danger btn-sm">🗑️ মুছুন</button>
+                            </form>
+                            {% else %}
+                                <span style="font-size:0.78rem; color:var(--muted);">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- পাসওয়ার্ড পরিবর্তন Modal -->
+<div class="modal-overlay" id="pwModal">
+    <div class="modal">
+        <div class="modal-title">🔑 পাসওয়ার্ড পরিবর্তন করুন</div>
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:14px;">
+            ইউজার: <strong id="modalUsername"></strong>
+        </p>
+        <form id="pwForm" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+                <label>নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+                <input type="password" name="new_password" id="modalNewPw" placeholder="নতুন পাসওয়ার্ড" required autocomplete="new-password" minlength="6">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" onclick="closePasswordModal()">বাতিল</button>
+                <button type="submit" class="btn btn-primary">✅ পরিবর্তন করুন</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function openPasswordModal(userId, username) {
+    document.getElementById('modalUsername').textContent = username;
+    document.getElementById('pwForm').action = '/admin/change_password/' + userId;
+    document.getElementById('modalNewPw').value = '';
+    document.getElementById('pwModal').classList.add('open');
+}
+function closePasswordModal() {
+    document.getElementById('pwModal').classList.remove('open');
+}
+// Overlay click to close
+document.getElementById('pwModal').addEventListener('click', function(e) {
+    if (e.target === this) closePasswordModal();
+});
+</script>
+
+</body>
+</html>

@@ -145,6 +145,24 @@
             line-height: 1.35;
             color: #2c3e50;
         }
+        .law-row-name a {
+            color: #2c3e50;
+            text-decoration: none;
+            transition: color 0.18s;
+        }
+        .law-row-name a:hover {
+            color: #1a6b3a;
+            text-decoration: underline;
+        }
+        .law-link-icon {
+            font-size: 0.72rem;
+            margin-left: 4px;
+            opacity: 0.55;
+            vertical-align: middle;
+        }
+        .law-row-name a:hover .law-link-icon {
+            opacity: 1;
+        }
         .law-row-bar-wrap {
             flex: 0 0 150px;
             height: 14px;
@@ -372,9 +390,20 @@
             <div id="allLawsList" class="law-bar-list">
                 {% for law, count in all_laws_pairs %}
                 {% set pct = ((count / max_law_count) * 100) | round(1) if max_law_count else 0 %}
+                {% set law_url = law_links.get(law) %}
                 <div class="law-row" data-name="{{ law }}">
                     <div class="law-row-rank">{{ loop.index | convert_to_bn }}</div>
-                    <div class="law-row-name">{{ law }}</div>
+                    <div class="law-row-name">
+                        {% if law_url %}
+                        <a href="{{ law_url }}" target="_blank" rel="noopener noreferrer"
+                           title="{{ law }} — বাংলাদেশ আইন মন্ত্রণালয়">
+                            {{ law }}
+                            <!-- <span class="law-link-icon">🔗</span> -->
+                        </a>
+                        {% else %}
+                        {{ law }}
+                        {% endif %}
+                    </div>
                     <div class="law-row-bar-wrap">
                         <div class="law-row-bar {{ 'is-zero' if count == 0 else ('is-low' if count < 3 else ('is-mid' if count < 10 else 'is-high')) }}"
                              style="width: {{ pct if pct > 0 else 0 }}%;"></div>
