@@ -56,6 +56,25 @@
             font-size: 10px;
             color: #777;
         }
+
+        /* এই অংশটুকু আপনার pdf_report_template.html এর স্টাইলে আপডেট করুন */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        table-layout: fixed; /* কলামের আকার নিয়ন্ত্রণে রাখবে */
+    }
+    th, td {
+        border: 1px solid #ccc;
+        padding: 5px; /* প্যাডিং কিছুটা কমানো হলো */
+        text-align: center;
+        font-size: 10px; /* ফন্ট সাইজ ১২ থেকে ১০ করা হলো যেন সব কলাম ধরে */
+        word-wrap: break-word; /* লম্বা টেক্সট ভেঙে নিচে নামবে */
+    }
+    th {
+        background-color: #198754;
+        color: white;
+    }
     </style>
 </head>
 <body>
@@ -84,11 +103,19 @@
             <tr>
                 <th>ক্রমিক</th>
                 <th>উপজেলা</th>
+                <th>এক্সিকিউটিভ ম্যাজিস্ট্রেট</th>
+                <th>মোবাইল কোর্ট পরিচালনার স্থান</th>
+                <th>মোবাইল কোর্ট পরিচালনার তারিখ</th>
                 <th>আইনের নাম</th>
-                <th>কোর্ট</th>
-                <th>মামলা</th>
-                <th>জরিমানা</th>
-                <th>কারাদণ্ড</th>
+                <th>কোর্ট সংখ্যা </th>
+                <th>মামলা সংখ্যা</th>
+                <th>কারাদণ্ড সংখ্যা</th>
+                <th>আসামীর তথ্য</th>
+                <th>কারাদণ্ডের মেয়াদ</th>
+                <th>আপিলের তথ্য</th>
+                <th>অর্থদণ্ড(টাকা)</th>
+
+                
             </tr>
         </thead>
         <tbody>
@@ -96,11 +123,17 @@
             <tr>
                 <td>{{ loop.index }}</td>
                 <td>{{ r.upazila }}</td>
+                <td>{{ r.magistrate_info }}</td>
+                <td>{{ r.court_location }}</td>
+                <td>{{ r.court_date }}</td>
                 <td>{{ r.law_name }}</td>
                 <td>{{ r.court_count }}</td>
                 <td>{{ r.case_count }}</td>
-                <td style="color: #d63384;">{{ r.fine_amount }}/-</td>
                 <td>{{ r.jail_count }}</td>
+                <td>{{ r.accused_info}}</td>
+                <td>{{ r.jail_duration}}</td>
+                <td>{{ r.appeal_information}}</td>
+                <td>{{ r.fine_amount}}</td>
             </tr>
             {% endfor %}
         </tbody>

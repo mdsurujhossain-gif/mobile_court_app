@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @import url('https://fonts.maateen.me/solaiman-lipi/font.css');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'SolaimanLipi', 'Noto Sans Bengali', Arial, sans-serif;
+            font-size: 11px;
+            color: #222;
+            padding: 15px;
+            background: #fff;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 18px;
+            border-bottom: 3px solid #198754;
+            padding-bottom: 12px;
+        }
+        .header h2 {
+            font-size: 18px;
+            color: #198754;
+            margin-bottom: 4px;
+        }
+        .header h3 {
+            font-size: 14px;
+            color: #333;
+            font-weight: normal;
+        }
+
+        /* ===== FILTER INFO BOX ===== */
+        .filter-info {
+            margin-bottom: 16px;
+            padding: 10px 14px;
+            background-color: #f0faf4;
+            border: 1px solid #b2dfcc;
+            border-radius: 4px;
+        }
+        .filter-grid {
+            display: table;
+            width: 100%;
+        }
+        .filter-row {
+            display: table-row;
+        }
+        .filter-cell {
+            display: table-cell;
+            padding: 3px 10px;
+            font-size: 11px;
+            width: 33.33%;
+        }
+        .filter-cell strong {
+            color: #198754;
+        }
+
+        /* ===== MAIN TABLE ===== */
+        table.main-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            margin-top: 8px;
+            font-size: 9.5px;
+        }
+
+        /* Column widths — total must = 100% */
+        col.c-serial      { width: 3%; }
+        col.c-upazila     { width: 6%; }
+        col.c-magistrate  { width: 9%; }
+        col.c-location    { width: 8%; }
+        col.c-date        { width: 7%; }
+        col.c-law         { width: 14%; }
+        col.c-court-count { width: 4%; }
+        col.c-case-count  { width: 4%; }
+        col.c-jail-count  { width: 4%; }
+        col.c-accused     { width: 18%; }
+        col.c-jail-dur    { width: 9%; }
+        col.c-appeal      { width: 9%; }
+        col.c-fine        { width: 7%; }
+
+        table.main-table th,
+        table.main-table td {
+            border: 1px solid #bbb;
+            padding: 5px 4px;
+            text-align: center;
+            vertical-align: middle;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+            line-height: 1.4;
+        }
+
+        table.main-table thead th {
+            background-color: #198754;
+            color: #fff;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 6px 3px;
+        }
+
+        table.main-table tbody tr:nth-child(even) {
+            background-color: #f6fdf9;
+        }
+        table.main-table tbody tr:hover {
+            background-color: #e8f7ef;
+        }
+
+        /* left-align text-heavy columns */
+        td.left { text-align: left; padding-left: 5px; }
+
+        /* date cell — prevent bad breaks */
+        td.date-cell {
+            white-space: nowrap;
+            font-size: 9px;
+        }
+
+        /* fine amount — right align */
+        td.fine-cell {
+            text-align: right;
+            padding-right: 5px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 9px;
+            color: #888;
+            border-top: 1px solid #ddd;
+            padding-top: 8px;
+        }
+
+        /* ===== SUMMARY BOX ===== */
+        .summary-box {
+            margin-top: 14px;
+            padding: 8px 14px;
+            background: #f0faf4;
+            border: 1px solid #b2dfcc;
+            border-radius: 4px;
+            font-size: 10px;
+        }
+        .summary-box table {
+            width: 100%;
+        }
+        .summary-box td {
+            padding: 3px 8px;
+            text-align: center;
+        }
+        .summary-box .label {
+            color: #198754;
+            font-weight: bold;
+        }
+        .summary-box .value {
+            font-size: 13px;
+            font-weight: bold;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>জেলা প্রশাসন, নওগাঁ</h2>
+        <h3>মোবাইল কোর্ট প্রতিবেদন</h3>
+    </div>
+
+    <!-- FILTER INFO -->
+    <div class="filter-info">
+        <div class="filter-grid">
+            <div class="filter-row">
+                <div class="filter-cell"><strong>বিভাগ:</strong> {{ f_division }}</div>
+                <div class="filter-cell"><strong>জেলা:</strong> {{ f_district }}</div>
+                <div class="filter-cell"><strong>উপজেলা:</strong> {{ f_upazila }}</div>
+            </div>
+            <div class="filter-row">
+                <div class="filter-cell"><strong>মাস:</strong> {{ f_month }}</div>
+                <div class="filter-cell"><strong>বছর:</strong> {{ f_year }}</div>
+                <div class="filter-cell"><strong>মোট রেকর্ড:</strong> {{ records | length }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DATA TABLE -->
+    <table class="main-table">
+        <colgroup>
+            <col class="c-serial">
+            <col class="c-upazila">
+            <col class="c-magistrate">
+            <col class="c-location">
+            <col class="c-date">
+            <col class="c-law">
+            <col class="c-court-count">
+            <col class="c-case-count">
+            <col class="c-jail-count">
+            <col class="c-accused">
+            <col class="c-jail-dur">
+            <col class="c-appeal">
+            <col class="c-fine">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>ক্রমিক</th>
+                <th>উপজেলা</th>
+                <th>এক্সিকিউটিভ ম্যাজিস্ট্রেট</th>
+                <th>কোর্ট পরিচালনার স্থান</th>
+                <th>তারিখ</th>
+                <th>আইনের নাম</th>
+                <th>কোর্ট সংখ্যা</th>
+                <th>মামলা সংখ্যা</th>
+                <th>কারাদণ্ড সংখ্যা</th>
+                <th>আসামীর তথ্য</th>
+                <th>কারাদণ্ডের মেয়াদ</th>
+                <th>আপিলের তথ্য</th>
+                <th>অর্থদণ্ড (টাকা)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in records %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td class="left">{{ r.upazila or '—' }}</td>
+                <td class="left">{{ r.magistrate_info or '—' }}</td>
+                <td class="left">{{ r.court_location or '—' }}</td>
+                <td class="date-cell">
+                    {% if r.court_date %}
+                        {{ r.court_date | format_date_bn }}
+                    {% else %}—{% endif %}
+                </td>
+                <td class="left">{{ r.law_name or '—' }}</td>
+                <td>{{ r.court_count or '০' }}</td>
+                <td>{{ r.case_count or '০' }}</td>
+                <td>{{ r.jail_count or '০' }}</td>
+                <td class="left">{{ r.accused_info or '—' }}</td>
+                <td class="left">{{ r.jail_duration or '—' }}</td>
+                <td class="left">{{ r.appeal_information or '—' }}</td>
+                <td class="fine-cell">{{ r.fine_amount or '০' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- SUMMARY — totals passed from Python via render_template -->
+    <div class="summary-box">
+        <table>
+            <tr>
+                <td><span class="label">মোট কোর্ট</span><br><span class="value">{{ total_courts }}</span></td>
+                <td><span class="label">মোট মামলা</span><br><span class="value">{{ total_cases }}</span></td>
+                <td><span class="label">মোট কারাদণ্ড</span><br><span class="value">{{ total_jail }}</span></td>
+                <td><span class="label">মোট অর্থদণ্ড (টাকা)</span><br><span class="value">{{ total_fine }}</span></td>
+                <td><span class="label">মোট রেকর্ড</span><br><span class="value">{{ records | length }}</span></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>&copy; ২০২৬ | জেলা প্রশাসন নওগাঁ | এটি একটি সিস্টেম জেনারেটেড রিপোর্ট</p>
+    </div>
+
+</body>
+</html>

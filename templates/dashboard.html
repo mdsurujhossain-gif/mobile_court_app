@@ -5,16 +5,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ড্যাশবোর্ড | মোবাইল কোর্ট সিস্টেম নওগাঁ</title>
+
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-</head>
+    <style>
+        @import url('https://fonts.maateen.me/solaiman-lipi/font.css');
 
-<body class="bg-light">
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'SolaimanLipi', 'Noto Sans Bengali', Arial, sans-serif;
+            font-size: 14px;
+            color: #222;
+            padding: 15px;
+            background: #fff;
+        }
+    </style>
+</head>
+<!-- class="bg-light" -->
+
+<body>
     <nav class="navbar navbar-dark bg-success shadow-sm mb-4">
         <div class="container d-flex justify-content-between align-items-center">
-            <div style="width: 150px;" class="d-none d-md-block"></div>
+            <div style="width: 200px;" class="d-none d-md-block"></div>
             <span class="navbar-brand mb-0 h1 text-center mx-auto">মোবাইল কোর্ট পোর্টাল নওগাঁ</span>
-            <div style="width: 150px;" class="text-end">
+            <div style="width: 250px;" class="text-end">
+                <a href="/analytics" class="btn btn-outline-light btn-sm">পরিসংখ্যান</a>
                 <a href="/report" class="btn btn-outline-light btn-sm">রিপোর্ট</a>
                 <a href="/logout" class="btn btn-danger btn-sm">লগআউট</a>
             </div>
@@ -40,11 +61,11 @@
             <div class="card-body p-4">
                 <form method="POST">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    
+
                     <div class="row">
                         <!-- বিভাগ -->
                         <div class="col-md-3 mb-3">
-                            <label class="form-label fw-bold" >বিভাগ<span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold">বিভাগ<span class="text-danger">*</span></label>
                             <select name="division" class="form-select" required>
                                 {% for dv in division %}
                                 <option value="{{dv}}">{{dv}}</option>
@@ -74,14 +95,18 @@
 
                         <!-- আদালত পরিচালনার স্থান (একই সারিতে ডানে) -->
                         <div class="col-md-3 mb-3">
-                            <label class="form-label fw-bold text-dark">মোবাইল কোর্ট পরিচালনার স্থান<span class="text-danger">*</span></label>
-                            <input type="text" name="court_location" class="form-control border-success" required placeholder="স্থান উল্লেখ করুন" aria-required="">
-                        </div>  
+                            <label class="form-label fw-bold text-dark">মোবাইল কোর্ট পরিচালনার স্থান<span
+                                    class="text-danger">*</span></label>
+                            <input type="text" name="court_location" class="form-control border-success" required
+                                placeholder="স্থান উল্লেখ করুন" aria-required="">
+                        </div>
 
                         <div class="col-md-3 mb-3">
-                            <label class="form-label fw-bold text-dark">এক্সিকিউটিভ ম্যাজিস্ট্রেটের তথ্য<span class="text-danger">*</span></label>
-                            <input type="text" name="magistrate_info" class="form-control border-success" required placeholder="নামঃ   আই,ডিঃ" aria-required="">
-                        </div> 
+                            <label class="form-label fw-bold text-dark">এক্সিকিউটিভ ম্যাজিস্ট্রেটের তথ্য<span
+                                    class="text-danger">*</span></label>
+                            <input type="text" name="magistrate_info" class="form-control border-success" required
+                                placeholder="নামঃ   আই,ডিঃ" aria-required="">
+                        </div>
 
                         <!-- আইনের নাম (পুরো সারি জুড়ে) -->
                         <div class="col-md-3 mb-3">
@@ -97,7 +122,8 @@
                         <!-- কোর্টের সংখ্যা ও অন্যান্য সংখ্যাবাচক ফিল্ড সমূহ -->
                         <div class="col-md-3 mb-3">
                             <label class="form-label">কোর্টের সংখ্যা<span class="text-danger">*</span></label>
-                            <input type="text" name="court_count" class="form-control" required placeholder="বাংলা বা ইংরেজি">
+                            <input type="text" name="court_count" class="form-control" required
+                                placeholder="বাংলা বা ইংরেজি">
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">মামলার সংখ্যা<span class="text-danger">*</span></label>
@@ -108,14 +134,20 @@
                             <input type="text" name="fine_amount" class="form-control" placeholder="বাংলা বা ইংরেজি">
                         </div>
                         <div class="col-md-3 mb-3">
+                            <label class="form-label">অর্থদণ্ড প্রাপ্ত ব্যক্তির সংখ্যা</label>
+                            <input type="text" name="fined_persons_count" class="form-control" placeholder="বাংলা বা ইংরেজি">
+                        </div>
+                        <div class="col-md-3 mb-3">
                             <label class="form-label">কারাদণ্ড (ব্যক্তি) সংখ্যা</label>
-                            <input type="text" name="jail_count" class="form-control" placeholder="বাংলা বা ইংরেজি" value="0">
+                            <input type="text" name="jail_count" class="form-control" placeholder="বাংলা বা ইংরেজি"
+                                value="0">
                         </div>
 
-                         <!-- কারাদণ্ডের মেয়াদ তথ্য -->
+                        <!-- কারাদণ্ডের মেয়াদ তথ্য -->
                         <div class="col-md-3 mb-3">
                             <label class="form-label fw-bold text-dark">কারাদণ্ডের মেয়াদ</label>
-                            <textarea name="jail_duration" class="form-control border-success" rows="2" placeholder="নামঃ         মেয়াদঃ"></textarea>
+                            <textarea name="jail_duration" class="form-control border-success" rows="2"
+                                placeholder="নামঃ         মেয়াদঃ"></textarea>
                         </div>
 
                         <div class="col-md-3 mb-3">
@@ -125,13 +157,16 @@
 
                         <!-- আসামীর তথ্য -->
                         <div class="col-md-3 mb-3">
-                            <label class="form-label fw-bold text-dark">আসামীর তথ্য<span class="text-danger">*</span></label>
-                            <textarea name="accused_info" class="form-control border-success" rows="2" required placeholder="নাম,জাতীয় পরিচয় পত্র, পিতা-মাতা/স্বামীর নাম এবং পূর্ণ ঠিকানা"></textarea>
+                            <label class="form-label fw-bold text-dark">আসামীর তথ্য<span
+                                    class="text-danger">*</span></label>
+                            <textarea name="accused_info" class="form-control border-success" rows="2" required
+                                placeholder="নাম,জাতীয় পরিচয় পত্র, পিতা-মাতা/স্বামীর নাম এবং পূর্ণ ঠিকানা"></textarea>
                         </div>
 
                         <!-- মোবাইল কোর্ট পরিচালনার তারিখ -->
                         <div class="col-md-3 mb-3">
-                            <label class="form-label fw-bold">মোবাইল কোর্ট পরিচালনার তারিখ<span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold">মোবাইল কোর্ট পরিচালনার তারিখ<span
+                                    class="text-danger">*</span></label>
                             <input type="date" name="court_date" id="court_date" class="form-control" required>
                         </div>
                     </div>
@@ -161,6 +196,449 @@
                 width: '100%'
             });
         });
+    </script>
+    <!-- ===================== সম্পাদনা ও মুছে ফেলুন — পাশাপাশি ===================== -->
+    <div class="row g-3 mt-2 mb-2 align-items-start justify-content-center">
+
+        <!-- ══ বাম কলাম: সংরক্ষিত রেকর্ড সম্পাদনা ══ -->
+        <div class="col-lg-3 col-md-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-2 text-center" style="border-bottom:2px solid #e67e22;">
+                    <h6 class="mb-0 fw-bold" style="color:#e67e22; font-size:0.9rem;">✏️ সংরক্ষিত রেকর্ড সম্পাদনা করুন</h6>
+                </div>
+                <div class="card-body p-3">
+                    <!-- কেস নম্বর দিয়ে সার্চ -->
+                    <div class="d-flex flex-column align-items-center mb-3">
+                        <label class="form-label fw-bold mb-2">মামলা নং দিয়ে খুঁজুন</label>
+                        <div class="d-flex gap-2 justify-content-center w-100">
+                            <input type="text" id="searchCaseId" class="form-control border-warning"
+                                placeholder="যেমনঃ ১২৩ অথবা 123">
+                            <button class="btn btn-warning fw-bold px-4" onclick="searchRecord()">🔍 খুঁজুন</button>
+                        </div>
+                        <div id="searchMsg" class="text-danger fw-bold mt-2" style="font-size:0.88rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ ডান কলাম: তথ্য মুছে ফেলুন ══ -->
+        <div class="col-lg-3 col-md-5">
+            <div class="card border-0 shadow-sm h-100" id="deleteSection">
+                <div class="card-header py-2 text-center" style="background:#fdf2f2; border-bottom:2px solid #e74c3c;">
+                    <h6 class="mb-0 fw-bold" style="color:#c0392b; font-size:0.9rem;">🗑️ তথ্য মুছে ফেলুন</h6>
+                    <!-- <p class="mb-0 mt-1 text-muted" style="font-size:0.78rem;">মামলা আইডি দিয়ে সার্চ করে স্থায়ীভাবে রেকর্ড মুছে ফেলুন</p> -->
+                </div>
+                <div class="card-body p-3">
+                    <!-- <div class="alert d-flex align-items-start gap-2 mb-3 py-2"
+                         style="background:#fff3cd; border:1px solid #ffc107; border-left:4px solid #e74c3c; border-radius:8px;">
+                        <span style="font-size:1.2rem; line-height:1.4;">⚠️</span>
+                        <span style="color:#7b3f00; font-size:0.82rem;">
+                            একবার মুছে ফেললে এই রেকর্ড আর ফিরিয়ে আনা সম্ভব হবে না।
+                        </span>
+                    </div> -->
+                    <div class="d-flex flex-column align-items-center mb-3">
+                        <label class="form-label fw-bold mb-2" style="color:#c0392b;">মামলা নং দিয়ে খুঁজুন</label>
+                        <div class="d-flex gap-2 justify-content-center w-100">
+                            <input type="text" id="deleteCaseId" class="form-control"
+                                style="border:1.5px solid #e74c3c; border-radius:8px;"
+                                placeholder="যেমনঃ ১২৩ অথবা 123">
+                            <button class="btn fw-bold px-4"
+                                style="background:#e74c3c; color:#fff; border-radius:8px;"
+                                onmouseover="this.style.background='#c0392b'"
+                                onmouseout="this.style.background='#e74c3c'"
+                                onclick="searchDeleteRecord()">🔍 খুঁজুন</button>
+                        </div>
+                        <div id="deleteSearchMsg" class="mt-2 fw-bold" style="font-size:0.88rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /row -->
+
+    <!-- ══ এডিট ফর্ম — পুরো প্রস্থে (সার্চের পর দেখাবে) ══ -->
+    <div id="editFormWrapper" style="display:none;" class="mt-3">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-2 d-flex justify-content-between align-items-center"
+                 style="border-bottom:2px solid #e67e22;">
+                <span class="fw-bold" style="color:#e67e22;">✏️ রেকর্ড সম্পাদনা</span>
+                <span class="text-muted" style="font-size:0.82rem;" id="recordIdDisplay"></span>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-warning py-2 mb-3">
+                    <strong>⚠️ সতর্কতা:</strong> এই ফর্মে পরিবর্তন করলে ডাটাবেজে স্থায়ীভাবে আপডেট হবে।
+                </div>
+                <form method="POST" action="/edit_record">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="record_id" id="edit_record_id">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">বিভাগ<span class="text-danger">*</span></label>
+                            <select name="division" id="edit_division" class="form-select" required>
+                                {% for dv in division %}<option value="{{dv}}">{{dv}}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">জেলা<span class="text-danger">*</span></label>
+                            <select name="district" id="edit_district" class="form-select" required>
+                                {% for dt in district %}<option value="{{dt}}">{{dt}}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">উপজেলা<span class="text-danger">*</span></label>
+                            <select name="upazila" id="edit_upazila" class="form-select" required>
+                                {% for u in upazilas %}<option value="{{u}}">{{u}}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">মোবাইল কোর্ট পরিচালনার স্থান<span class="text-danger">*</span></label>
+                            <input type="text" name="court_location" id="edit_court_location" class="form-control border-warning" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">এক্সিকিউটিভ ম্যাজিস্ট্রেটের তথ্য<span class="text-danger">*</span></label>
+                            <input type="text" name="magistrate_info" id="edit_magistrate_info" class="form-control border-warning" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">আইনের নাম<span class="text-danger">*</span></label>
+                            <select name="law_name" id="edit_law_name" class="form-select border-warning edit-searchable-select" required>
+                                <option value="">আইন নির্বাচন করুন...</option>
+                                {% for l in laws %}<option value="{{l}}">{{l}}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">কোর্টের সংখ্যা<span class="text-danger">*</span></label>
+                            <input type="text" name="court_count" id="edit_court_count" class="form-control border-warning" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">মামলার সংখ্যা<span class="text-danger">*</span></label>
+                            <input type="text" name="case_count" id="edit_case_count" class="form-control border-warning" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">অর্থদণ্ড (টাকা)</label>
+                            <input type="text" name="fine_amount" id="edit_fine_amount" class="form-control border-warning">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">অর্থদণ্ড প্রাপ্ত ব্যক্তির সংখ্যা</label>
+                            <input type="text" name="fined_persons_count" id="edit_fined_persons_count" class="form-control border-warning">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">কারাদণ্ড (ব্যক্তি) সংখ্যা</label>
+                            <input type="text" name="jail_count" id="edit_jail_count" class="form-control border-warning">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">কারাদণ্ডের মেয়াদ</label>
+                            <textarea name="jail_duration" id="edit_jail_duration" class="form-control border-warning" rows="2"></textarea>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">আপিল আদালতের তথ্য</label>
+                            <textarea name="appeal_info" id="edit_appeal_info" class="form-control border-warning" rows="2"></textarea>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">আসামীর তথ্য<span class="text-danger">*</span></label>
+                            <textarea name="accused_info" id="edit_accused_info" class="form-control border-warning" rows="2" required></textarea>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">মোবাইল কোর্ট পরিচালনার তারিখ<span class="text-danger">*</span></label>
+                            <input type="date" name="court_date" id="edit_court_date" class="form-control border-warning" required>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="text-center d-flex justify-content-center gap-3">
+                        <button type="submit" class="btn btn-warning px-5 shadow-sm fw-bold">💾 পরিবর্তন সংরক্ষণ করুন</button>
+                        <button type="button" class="btn btn-secondary px-4"
+                            onclick="document.getElementById('editFormWrapper').style.display='none'; document.getElementById('searchCaseId').value='';">
+                            বাতিল করুন
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ Delete প্রিভিউ — পুরো প্রস্থে (সার্চের পর দেখাবে) ══ -->
+    <div id="deletePreviewWrapper" style="display:none;" class="mt-3 mb-5">
+        <div class="card border-0 shadow-sm" style="border:1.5px solid #e74c3c !important; border-radius:10px;">
+            <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center"
+                 style="background:#fdecea; border-radius:10px 10px 0 0; border-bottom:1px solid #f5c6cb;">
+                <span class="fw-bold" style="color:#c0392b;">📋 মুছে ফেলার আগে রেকর্ড যাচাই করুন</span>
+                <span class="badge" style="background:#e74c3c; font-size:0.78rem;" id="del_badge_id">আইডি: —</span>
+            </div>
+            <div class="card-body p-3">
+                <div class="row g-2" style="font-size:0.85rem;">
+                    <div class="col-md-4"><span class="text-muted">বিভাগ / জেলা / উপজেলা:</span><br><strong id="del_location">—</strong></div>
+                    <div class="col-md-4"><span class="text-muted">মোবাইল কোর্ট পরিচালনার স্থান:</span><br><strong id="del_court_location">—</strong></div>
+                    <div class="col-md-4"><span class="text-muted">তারিখ:</span><br><strong id="del_date">—</strong></div>
+                    <div class="col-md-4"><span class="text-muted">ম্যাজিস্ট্রেট:</span><br><strong id="del_magistrate">—</strong></div>
+                    <div class="col-md-8"><span class="text-muted">আইনের নাম:</span><br><strong id="del_law">—</strong></div>
+                    <div class="col-md-3"><span class="text-muted">কোর্ট:</span> <strong id="del_court_count">—</strong></div>
+                    <div class="col-md-3"><span class="text-muted">মামলা:</span> <strong id="del_case_count">—</strong></div>
+                    <div class="col-md-3"><span class="text-muted">জরিমানা:</span> <strong id="del_fine">—</strong></div>
+                    <div class="col-md-3"><span class="text-muted">অর্থদণ্ড প্রাপ্ত ব্যক্তি:</span> <strong id="del_fined_persons">—</strong></div>
+                    <div class="col-md-3"><span class="text-muted">কারাদণ্ড:</span> <strong id="del_jail">—</strong></div>
+                    <div class="col-12"><span class="text-muted">আসামীর তথ্য:</span><br><strong id="del_accused">—</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white py-3 px-4">
+                <div class="d-flex align-items-center gap-2 mb-3 p-3"
+                     style="background:#fff3cd; border-radius:8px; border:1px solid #ffc107;">
+                    <input type="checkbox" id="deleteConfirmCheck" class="form-check-input mt-0"
+                           style="width:1.2rem; height:1.2rem; cursor:pointer; accent-color:#e74c3c;"
+                           onchange="toggleDeleteBtn()">
+                    <label for="deleteConfirmCheck" style="cursor:pointer; font-size:0.88rem; color:#7b3f00;">
+                        আমি নিশ্চিত করছি যে উপরের রেকর্ডটি <strong>স্থায়ীভাবে মুছে ফেলতে চাই</strong>
+                        এবং এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।
+                    </label>
+                </div>
+                <div class="d-flex justify-content-center gap-3">
+                    <button id="confirmDeleteBtn" class="btn fw-bold px-5 py-2"
+                            style="background:#e74c3c; color:#fff; border-radius:8px; opacity:0.45; cursor:not-allowed;"
+                            disabled onclick="confirmDelete()">
+                        🗑️ স্থায়ীভাবে মুছে ফেলুন
+                    </button>
+                    <button class="btn btn-outline-secondary px-4 py-2" style="border-radius:8px;" onclick="cancelDelete()">
+                        বাতিল করুন
+                    </button>
+                </div>
+                <div id="deleteResultMsg" class="mt-3 text-center fw-bold" style="font-size:0.95rem; display:none;"></div>
+            </div>
+        </div>
+    </div>
+    <!-- ===================== /সম্পাদনা ও মুছে ফেলুন ===================== -->
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // অটোমেটিক আজকের তারিখ সেট করা
+            document.getElementById('court_date').valueAsDate = new Date();
+
+            // Select2 অ্যাক্টিভেট করা (নতুন এন্ট্রি ফর্ম)
+            $('.searchable-select').select2({
+                placeholder: "আইনের নাম লিখে খুঁজুন...",
+                allowClear: true,
+                width: '100%'
+            });
+        });
+
+        // ---- কেস আইডি দিয়ে রেকর্ড খোঁজা ও ফর্মে বসানো ----
+        function bnToEn(str) {
+            return str.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+        }
+
+        function searchRecord() {
+            const rawId = document.getElementById('searchCaseId').value.trim();
+            const numId  = bnToEn(rawId);
+            const msgEl  = document.getElementById('searchMsg');
+            const wrapper = document.getElementById('editFormWrapper');
+
+            if (!numId || isNaN(numId)) {
+                msgEl.textContent = "⚠️ সঠিক মামলা নম্বর লিখুন।";
+                wrapper.style.display = 'none';
+                return;
+            }
+
+            msgEl.textContent = "অনুসন্ধান করা হচ্ছে...";
+
+            fetch(`/get_record/${numId}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data.error) {
+                        msgEl.textContent = `❌ ${data.error}`;
+                        wrapper.style.display = 'none';
+                        return;
+                    }
+
+                    msgEl.textContent = '';
+                    document.getElementById('recordIdDisplay').textContent = `রেকর্ড আইডি: ${data.id}`;
+                    document.getElementById('edit_record_id').value  = data.id;
+                    document.getElementById('edit_court_location').value  = data.court_location || '';
+                    document.getElementById('edit_magistrate_info').value = data.magistrate_info || '';
+                    document.getElementById('edit_court_count').value     = data.court_count || '';
+                    document.getElementById('edit_case_count').value      = data.case_count || '';
+                    document.getElementById('edit_fine_amount').value     = data.fine_amount || '';
+                    document.getElementById('edit_fined_persons_count').value = data.fined_persons_count || '';
+                    document.getElementById('edit_jail_count').value      = data.jail_count || '';
+                    document.getElementById('edit_jail_duration').value   = data.jail_duration || '';
+                    document.getElementById('edit_appeal_info').value     = data.appeal_information || '';
+                    document.getElementById('edit_accused_info').value    = data.accused_info || '';
+                    document.getElementById('edit_court_date').value      = data.court_date || '';
+
+                    // select ফিল্ড সেট করা
+                    setSelectValue('edit_division', data.division);
+                    setSelectValue('edit_district', data.district);
+                    setSelectValue('edit_upazila',  data.upazila);
+
+                    // Select2 এর জন্য আলাদাভাবে সেট করতে হয়
+                    $('#edit_law_name').val(data.law_name).trigger('change');
+
+                    // এডিট সেকশন দেখানো
+                    wrapper.style.display = 'block';
+                    wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    // Select2 init (একবার)
+                    if (!$('#edit_law_name').hasClass('select2-hidden-accessible')) {
+                        $('#edit_law_name').select2({
+                            placeholder: "আইনের নাম লিখে খুঁজুন...",
+                            allowClear: true,
+                            width: '100%'
+                        });
+                        $('#edit_law_name').val(data.law_name).trigger('change');
+                    }
+                })
+                .catch(() => {
+                    msgEl.textContent = "❌ সার্ভারের সাথে সংযোগে সমস্যা হয়েছে।";
+                    wrapper.style.display = 'none';
+                });
+        }
+
+        function setSelectValue(selectId, value) {
+            const sel = document.getElementById(selectId);
+            for (let i = 0; i < sel.options.length; i++) {
+                if (sel.options[i].value === value) {
+                    sel.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+
+        // Enter চাপলেও সার্চ হবে
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('searchCaseId').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') searchRecord();
+            });
+        });
+
+        // ---- মুছে ফেলার সেকশনের JS ----
+        let deleteTargetId = null;
+
+        function bnToEnDel(str) {
+            return str.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+        }
+
+        function searchDeleteRecord() {
+            const rawId = document.getElementById('deleteCaseId').value.trim();
+            const numId = bnToEnDel(rawId);
+            const msgEl = document.getElementById('deleteSearchMsg');
+            const wrapper = document.getElementById('deletePreviewWrapper');
+            const resultMsg = document.getElementById('deleteResultMsg');
+
+            resultMsg.style.display = 'none';
+            wrapper.style.display = 'none';
+            document.getElementById('deleteConfirmCheck').checked = false;
+            toggleDeleteBtn();
+
+            if (!numId || isNaN(numId)) {
+                msgEl.style.color = '#e74c3c';
+                msgEl.textContent = '⚠️ সঠিক মামলা নম্বর লিখুন।';
+                return;
+            }
+
+            msgEl.style.color = '#888';
+            msgEl.textContent = '🔍 অনুসন্ধান করা হচ্ছে...';
+
+            fetch(`/preview_record/${numId}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data.error) {
+                        msgEl.style.color = '#e74c3c';
+                        msgEl.textContent = `❌ ${data.error}`;
+                        return;
+                    }
+                    msgEl.textContent = '';
+                    deleteTargetId = data.id;
+
+                    document.getElementById('del_badge_id').textContent  = `আইডি: ${data.id}`;
+                    document.getElementById('del_location').textContent   = `${data.division} / ${data.district} / ${data.upazila}`;
+                    document.getElementById('del_court_location').textContent = data.court_location || '—';
+                    document.getElementById('del_date').textContent       = data.court_date || '—';
+                    document.getElementById('del_magistrate').textContent = data.magistrate_info || '—';
+                    document.getElementById('del_law').textContent        = data.law_name || '—';
+                    document.getElementById('del_court_count').textContent = data.court_count || '—';
+                    document.getElementById('del_case_count').textContent = data.case_count || '—';
+                    document.getElementById('del_fine').textContent       = data.fine_amount || '—';
+                    document.getElementById('del_fined_persons').textContent = data.fined_persons_count || '—';
+                    document.getElementById('del_jail').textContent       = data.jail_count || '—';
+                    document.getElementById('del_accused').textContent    = data.accused_info || '—';
+
+                    wrapper.style.display = 'block';
+                    wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                })
+                .catch(() => {
+                    msgEl.style.color = '#e74c3c';
+                    msgEl.textContent = '❌ সার্ভারের সাথে সংযোগে সমস্যা হয়েছে।';
+                });
+        }
+
+        function toggleDeleteBtn() {
+            const btn = document.getElementById('confirmDeleteBtn');
+            const checked = document.getElementById('deleteConfirmCheck').checked;
+            btn.disabled = !checked;
+            btn.style.opacity = checked ? '1' : '0.45';
+            btn.style.cursor  = checked ? 'pointer' : 'not-allowed';
+        }
+
+        function confirmDelete() {
+            if (!deleteTargetId) return;
+
+            const btn = document.getElementById('confirmDeleteBtn');
+            btn.disabled = true;
+            btn.textContent = '⏳ মুছে ফেলা হচ্ছে...';
+
+            const csrfToken = document.querySelector('input[name="csrf_token"]').value;
+
+            fetch(`/delete_record/${deleteTargetId}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `csrf_token=${encodeURIComponent(csrfToken)}`
+            })
+            .then(r => r.json())
+            .then(data => {
+                const resultMsg = document.getElementById('deleteResultMsg');
+                resultMsg.style.display = 'block';
+                if (data.success) {
+                    resultMsg.style.color = '#27ae60';
+                    resultMsg.innerHTML = `✅ ${data.message}`;
+                    document.getElementById('deletePreviewWrapper').style.display = 'none';
+                    document.getElementById('deleteCaseId').value = '';
+                    deleteTargetId = null;
+                } else {
+                    resultMsg.style.color = '#e74c3c';
+                    resultMsg.innerHTML = `❌ ${data.message}`;
+                    btn.disabled = false;
+                    btn.textContent = '🗑️ স্থায়ীভাবে মুছে ফেলুন';
+                }
+            })
+            .catch(() => {
+                const resultMsg = document.getElementById('deleteResultMsg');
+                resultMsg.style.display = 'block';
+                resultMsg.style.color = '#e74c3c';
+                resultMsg.textContent = '❌ সার্ভারের সাথে সংযোগে সমস্যা হয়েছে।';
+                btn.disabled = false;
+                btn.textContent = '🗑️ স্থায়ীভাবে মুছে ফেলুন';
+            });
+        }
+
+        function cancelDelete() {
+            document.getElementById('deletePreviewWrapper').style.display = 'none';
+            document.getElementById('deleteCaseId').value = '';
+            document.getElementById('deleteSearchMsg').textContent = '';
+            document.getElementById('deleteResultMsg').style.display = 'none';
+            document.getElementById('deleteConfirmCheck').checked = false;
+            toggleDeleteBtn();
+            deleteTargetId = null;
+        }
+
+        // Enter চাপলেও Delete সার্চ হবে
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('deleteCaseId').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') searchDeleteRecord();
+            });
+        });
+
     </script>
 </body>
 

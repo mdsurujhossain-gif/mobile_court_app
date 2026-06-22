@@ -4,102 +4,484 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>লগইন | মোবাইল কোর্ট ম্যানেজমেন্ট নওগাঁ</title>
+
+    <!-- @import url('https://fonts.maateen.me/solaiman-lipi/font.css'); -->
+
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+        @import url('https://fonts.maateen.me/solaiman-lipi/font.css');
+
+        *, *::before, *::after {
+            box-sizing: border-box;
             margin: 0;
+            padding: 0;
         }
-        .login-container {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            width: 350px;
-            text-align: center;
+
+        :root {
+            --green-deep: #1a6b3a;
+            --green-mid:  #27ae60;
+            --green-soft: #d4edda;
+            --gold:       #c9a84c;
+            --gold-light: #f5e6c0;
+            --ink:        #1c2b1e;
+            --muted:      #5a6b5c;
+            --surface:    #f7f9f7;
+            --white:      #ffffff;
+            --border:     #d0dbd2;
+            --shadow:     rgba(26, 107, 58, 0.13);
         }
-        h2 {
-            color: #2c3e50;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #27ae60;
-            padding-bottom: 10px;
+
+        html, body {
+            height: 100%;
         }
-        .form-group {
-            margin-bottom: 15px;
-            text-align: left;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: #34495e;
-        }
-        input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            box-sizing: border-box; /* padding এর কারণে ইনপুট যেন বক্সের বাইরে না যায় */
-        }
-        button {
-            width: 100%;
-            padding: 10px;
-            background-color: #27ae60;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: background 0.3s;
-        }
-        button:hover {
-            background-color: #219150;
-        }
-        .flash-messages {
-            color: #e74c3c;
-            margin-bottom: 15px;
+
+        body {
+            font-family: 'SolaimanLipi', 'Noto Sans Bengali', Arial, sans-serif;
             font-size: 14px;
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ─── Split layout ─── */
+        .page-wrapper {
+            display: flex;
+            flex: 1;
+            min-height: 100vh;
+        }
+
+        /* LEFT: decorative panel */
+        .side-panel {
+            flex: 0 0 42%;
+            background: linear-gradient(160deg, var(--green-deep) 0%, #0f4225 60%, #07291a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* subtle grid watermark */
+        .side-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* gold accent circle */
+        .side-panel::after {
+            content: '';
+            position: absolute;
+            bottom: -120px;
+            left: -120px;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            border: 60px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .panel-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .emblem-ring {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            border: 2px solid rgba(201,168,76,0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 28px;
+            font-size: 3rem;
+            box-shadow: 0 0 40px rgba(201,168,76,0.15);
+        }
+
+        .panel-title {
+            font-size: 1.55rem;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            color: var(--white);
+            text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+        }
+
+        .panel-sub {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+            max-width: 260px;
+            margin: 0 auto 36px;
+        }
+
+        .divider-gold {
+            width: 48px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0 auto 28px;
+            border-radius: 2px;
+        }
+
+        .info-pills {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            max-width: 260px;
+        }
+
+        .info-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .info-pill .pill-icon {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* RIGHT: login form */
+        .login-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 40px;
+            background: var(--white);
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            margin-bottom: 32px;
+        }
+
+        .login-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--green-mid);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .login-eyebrow .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .login-heading {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--ink);
+            line-height: 1.35;
+            margin-bottom: 6px;
+        }
+
+        .login-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        /* Flash messages */
+        .flash-messages {
+            background: #fff0f0;
+            border: 1px solid #f5c6cb;
+            border-left: 4px solid #e74c3c;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            font-size: 0.83rem;
+            color: #c0392b;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: bold;
+            color: var(--ink);
+            margin-bottom: 7px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 14px 11px 38px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--ink);
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--green-mid);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.12);
+        }
+
+        .form-input::placeholder {
+            color: #aab5ac;
+            font-size: 0.85rem;
+        }
+
+        /* toggle password */
+        .toggle-pass {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--muted);
+            padding: 4px;
+            line-height: 1;
+        }
+
+        .toggle-pass:hover { color: var(--green-deep); }
+
+        /* Submit button */
+        .btn-login {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+            color: var(--white);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px var(--shadow);
+            margin-top: 4px;
+        }
+
+        .btn-login:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px var(--shadow);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        /* Security badge */
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 22px;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .security-badge .lock-icon {
+            font-size: 0.85rem;
+            color: var(--green-mid);
+        }
+
+        /* Footer */
+        .login-footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.73rem;
+            color: #9aaa9c;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-wrapper {
+                flex-direction: column;
+            }
+            .side-panel {
+                flex: none;
+                padding: 32px 24px;
+                min-height: auto;
+            }
+            .info-pills { display: none; }
+            .panel-sub  { display: none; }
+            .emblem-ring { width: 80px; height: 80px; font-size: 2rem; margin-bottom: 16px; }
+            .panel-title { font-size: 1.15rem; }
+            .login-side  { padding: 32px 24px; }
         }
     </style>
 </head>
 <body>
 
-<div class="login-container">
-    <h2>নওগাঁ জেলা মোবাইল কোর্ট পোর্টাল লগইন</h2>
+<div class="page-wrapper">
 
-    <!-- ফ্ল্যাশ মেসেজ দেখানোর জায়গা (ভুল পাসওয়ার্ড দিলে এখানে দেখাবে) -->
-    {% with messages = get_flashed_messages() %}
-      {% if messages %}
-        <div class="flash-messages">
-          {% for message in messages %}
-            <p>{{ message }}</p>
-          {% endfor %}
-        </div>
-      {% endif %}
-    {% endwith %}
+    <!-- ═══ বাম প্যানেল ═══ -->
+    <div class="side-panel">
+        <div class="panel-content">
+            <div class="emblem-ring">⚖️</div>
 
-    <form action="{{ url_for('login') }}" method="POST">
-	<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <div class="form-group">
-            <label for="username">ইউজারনেম</label>
-            <input type="text" id="username" name="username" placeholder="Username প্রবেশ করুন" required>
-        </div>
-        
-        <div class="form-group">
-            <label for="password">পাসওয়ার্ড</label>
-            <input type="password" id="password" name="password" placeholder="Password প্রবেশ করুন" required>
-        </div>
+            <div class="panel-title">
+                জেলা প্রশাসন<br>নওগাঁ
+            </div>
 
-        <button type="submit">প্রবেশ করুন</button>
-    </form>
-    
-    <p style="margin-top: 20px; font-size: 12px; color: #7f8c8d;">
-        © ২০২৬ জেলা প্রশাসন, নওগাঁ
-    </p>
+            <div class="divider-gold"></div>
+
+            <p class="panel-sub">
+                মোবাইল কোর্ট পরিচালনা ও রিপোর্টিং সিস্টেম — শুধুমাত্র অনুমোদিত কর্মকর্তাদের জন্য
+            </p>
+
+            <div class="info-pills">
+                <div class="info-pill">
+                    <span class="pill-icon">🛡️</span>
+                    <span>নিরাপদ সরকারি পোর্টাল</span>
+                </div>
+                <div class="info-pill">
+                    <span class="pill-icon">📋</span>
+                    <span><a href="http://bdlaws.minlaw.gov.bd/act-1025.html" target="_blank" rel="noopener noreferrer">মোবাইল কোর্ট আইন, ২০০৯</a></span>
+                </div>
+                <!-- <div class="info-pill">
+                    <span class="pill-icon">🏛️</span>
+                    <span>রাজশাহী বিভাগ</span>
+                </div> -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ ডান প্যানেল (লগইন ফর্ম) ═══ -->
+    <div class="login-side">
+        <div class="login-box">
+
+            <div class="login-header">
+                <!-- <div class="login-eyebrow">
+                    <span class="dot"></span>
+                    অনুমোদিত প্রবেশাধিকার
+                </div> -->
+                <h1 class="login-heading">মোবাইল কোর্ট পোর্টালে<br>আপনাকে স্বাগতম</h1>
+                <p class="login-desc">আপনার অ্যাকাউন্টে প্রবেশ করতে নিচের তথ্য পূরণ করুন।</p>
+            </div>
+
+            <!-- ফ্ল্যাশ মেসেজ -->
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="flash-messages">
+                  {% for message in messages %}
+                    <p>⚠️ {{ message }}</p>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}" method="POST" autocomplete="off">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-group">
+                    <label class="form-label" for="username">ইউজারনেম</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">👤</span>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            class="form-input"
+                            placeholder="আপনার ইউজারনেম"
+                            required
+                            autocomplete="username"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">পাসওয়ার্ড</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🔒</span>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-input"
+                            placeholder="আপনার পাসওয়ার্ড"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="toggle-pass" onclick="togglePassword()" title="পাসওয়ার্ড দেখুন">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">প্রবেশ করুন →</button>
+            </form>
+
+            <div class="security-badge">
+                <!-- <span class="lock-icon">🔐</span>
+                <span>এই সংযোগ সুরক্ষিত এবং এনক্রিপ্টেড</span> -->
+            </div>
+
+            <div class="login-footer">
+                © ২০২৬ জেলা প্রশাসন, নওগাঁ &nbsp;|&nbsp; মোবাইল কোর্ট ম্যানেজমেন্ট সিস্টেম
+            </div>
+
+        </div>
+    </div>
+
 </div>
+
+<script>
+    function togglePassword() {
+        const input = document.getElementById('password');
+        input.type = input.type === 'password' ? 'text' : 'password';
+    }
+</script>
 
 </body>
 </html>

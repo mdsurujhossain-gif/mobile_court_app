@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পরিসংখ্যান | মোবাইল কোর্ট সিস্টেম নওগাঁ</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+        @import url('https://fonts.maateen.me/solaiman-lipi/font.css');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'SolaimanLipi', 'Noto Sans Bengali', Arial, sans-serif;
+            font-size: 14px;
+            color: #222;
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .stat-card .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        .bg-green  { background: linear-gradient(135deg, #27ae60, #1e8449); }
+        .bg-blue   { background: linear-gradient(135deg, #2980b9, #1a6fa0); }
+        .bg-orange { background: linear-gradient(135deg, #e67e22, #ca6f1e); }
+        .bg-red    { background: linear-gradient(135deg, #c0392b, #a93226); }
+        .bg-purple { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+
+        .chart-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            margin-bottom: 24px;
+        }
+        .chart-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #2c3e50;
+            border-left: 4px solid #27ae60;
+            padding-left: 10px;
+            margin-bottom: 16px;
+        }
+        .top-law-badge {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #856404;
+        }
+        .top-law-badge .law-name {
+            font-weight: bold;
+            color: #533f03;
+            font-size: 1rem;
+        }
+        .law-link-box {
+            background: #e8f8f0;
+            border: 2px solid #27ae60;
+            border-radius: 10px;
+            padding: 16px 20px;
+            text-align: center;
+        }
+        .law-link-box a {
+            color: #1e8449;
+            font-weight: bold;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+        .law-link-box a:hover {
+            text-decoration: underline;
+        }
+        canvas {
+            max-height: 320px;
+        }
+
+        /* ── সকল আইনের তালিকা (bar-list) ── */
+        .law-list-legend {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px 14px;
+            font-size: 0.78rem;
+            color: #5d6d7e;
+        }
+        .law-list-legend .legend-chip {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            margin-right: 2px;
+            vertical-align: middle;
+        }
+        .law-bar-list {
+            max-height: 640px;
+            overflow-y: auto;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+        }
+        .law-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 14px;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        .law-row:last-child {
+            border-bottom: none;
+        }
+        .law-row:hover {
+            background: #f8fdfa;
+        }
+        .law-row-rank {
+            flex: 0 0 26px;
+            font-size: 0.72rem;
+            color: #adb5bd;
+            text-align: right;
+        }
+        .law-row-name {
+            flex: 1 1 auto;
+            min-width: 180px;
+            font-size: 0.86rem;
+            line-height: 1.35;
+            color: #2c3e50;
+        }
+        .law-row-bar-wrap {
+            flex: 0 0 150px;
+            height: 14px;
+            background: #f1f3f5;
+            border-radius: 7px;
+            overflow: hidden;
+        }
+        .law-row-bar {
+            height: 100%;
+            border-radius: 7px;
+            min-width: 3px;
+        }
+        .law-row-bar.is-zero { background: transparent; }
+        .law-row-bar.is-low  { background: #82c98e; }
+        .law-row-bar.is-mid  { background: #27ae60; }
+        .law-row-bar.is-high { background: #1a6b3a; }
+        .law-row-count {
+            flex: 0 0 32px;
+            font-weight: bold;
+            font-size: 0.86rem;
+            color: #2c3e50;
+            text-align: right;
+        }
+        @media (max-width: 576px) {
+            .law-row {
+                flex-wrap: wrap;
+            }
+            .law-row-name {
+                flex: 1 1 100%;
+                order: 1;
+            }
+            .law-row-rank {
+                order: 0;
+            }
+            .law-row-bar-wrap {
+                flex: 1 1 auto;
+                order: 2;
+            }
+            .law-row-count {
+                order: 3;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+       <nav class="navbar navbar-dark bg-success shadow-sm mb-4">
+        <div class="container d-flex align-items-center">
+            <div class="d-none d-md-block" style="width: 120px;"></div>
+            <span class="navbar-brand mb-0 h1 mx-auto text-center">জেলা প্রশাসন,নওগাঁ - মোবাইল কোর্ট রিপোর্ট</span>
+            <div style="width: 250px;" class="text-end">
+                {% if current_user.is_authenticated %}
+                
+                <a href="/dashboard" class="btn btn-outline-light btn-sm">ড্যাশবোর্ডে ফিরুন</a>
+                <a href="/report" class="btn btn-outline-light btn-sm">রিপোর্ট</a>
+                <a href="/logout" class="btn btn-danger btn-sm">লগআউট</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <!-- <nav class="navbar navbar-dark bg-success shadow-sm mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div style="width: 200px;" class="d-none d-md-block"></div>
+            <span class="navbar-brand mb-0 h1 text-center mx-auto">মোবাইল কোর্ট পোর্টাল নওগাঁ</span>
+            <div style="width: 200px;" class="text-end">
+                <a href="/dashboard" class="btn btn-outline-light btn-sm me-1">ড্যাশবোর্ড</a>
+                <a href="/report" class="btn btn-outline-light btn-sm me-1">রিপোর্ট</a>
+                <a href="/logout" class="btn btn-danger btn-sm">লগআউট</a>
+            </div>
+        </div>
+    </nav> -->
+
+    <div class="container pb-5">
+
+        <!-- পেজ শিরোনাম -->
+        <div class="text-center mb-3">
+            <h4 class="text-success fw-bold">📊 মোবাইল কোর্ট পরিসংখ্যান — নওগাঁ জেলা</h4>
+            <p class="text-muted">সমস্ত নথিভুক্ত মোবাইল কোর্টের তথ্যের ভিজ্যুয়াল বিশ্লেষণ</p>
+        </div>
+
+        <!-- ডেট রেঞ্জ ফিল্টার ফর্ম -->
+        <div class="card border-0 shadow-sm mb-4" style="border-radius:12px;">
+            <div class="card-body py-3 px-4">
+                <form method="GET" action="/analytics" class="row g-3 align-items-end">
+                    <div class="col-12 col-md-auto">
+                        <span class="fw-bold text-dark">📅 তারিখ ভিত্তিক ফিল্টার</span>
+                        <div class="text-muted" style="font-size:0.78rem;">ফাঁকা রাখলে সব তথ্যের উপর গ্রাফ দেখাবে</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label fw-bold small mb-1">থেকে</label>
+                        <input type="date" name="filter_date_from" class="form-control border-primary"
+                            value="{{ filter_date_from }}">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label fw-bold small mb-1">পর্যন্ত</label>
+                        <input type="date" name="filter_date_to" class="form-control border-primary"
+                            value="{{ filter_date_to }}">
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">
+                            🔍 প্রয়োগ করুন
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <a href="/analytics" class="btn btn-outline-secondary w-100">
+                            ✕ সব দেখুন
+                        </a>
+                    </div>
+                </form>
+
+                {% if filter_date_from or filter_date_to %}
+                <div class="alert alert-primary py-2 mt-3 mb-0">
+                    <strong>সক্রিয় ফিল্টার:</strong>
+                    {% if filter_date_from %}<b>{{ filter_date_from }}</b> থেকে {% endif %}
+                    {% if filter_date_to %}<b>{{ filter_date_to }}</b> পর্যন্ত{% endif %}
+                    — নিচের সকল গ্রাফ এই তারিখ পরিসরের উপর ভিত্তি করে তৈরি।
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- সামগ্রিক পরিসংখ্যান কার্ড -->
+        <div class="row g-3 mb-4 row-cols-2 row-cols-md-5">
+            <div class="col">
+                <div class="stat-card bg-green">
+                    <div class="number">{{ total_courts | convert_to_bn }}</div>
+                    <div class="label">মোট আদালত</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="stat-card bg-blue">
+                    <div class="number">{{ total_cases | convert_to_bn }}</div>
+                    <div class="label">মোট মামলা</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="stat-card bg-orange">
+                    <div class="number">{{ total_fine | convert_to_bn }}</div>
+                    <div class="label">মোট জরিমানা (টাকা)</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="stat-card bg-red">
+                    <div class="number">{{ total_jail | convert_to_bn }}</div>
+                    <div class="label">মোট কারাদণ্ড প্রাপ্ত ব্যক্তির সংখ্যা</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="stat-card bg-purple">
+                    <div class="number">{{ total_fined_persons | convert_to_bn }}</div>
+                    <div class="label">মোট অর্থদণ্ড প্রাপ্ত ব্যক্তির সংখ্যা</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- সর্বাধিক ব্যবহৃত আইন হাইলাইট -->
+        {% if top_law %}
+        <div class="top-law-badge d-flex align-items-center gap-2">
+            
+            <div>
+                সর্বাধিক প্রয়োগকৃত আইন:
+                <span class="law-name"> {{ top_law }}</span>
+                — মোট <strong>{{ top_law_count | convert_to_bn }}</strong> বার প্রয়োগ হয়েছে।
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- চার্ট সারি ১: আইনের বার চার্ট + স্থানের পাই চার্ট -->
+        <div class="row g-4 mb-2">
+            <!-- আইনওয়ারী বার চার্ট -->
+            <div class="col-12 col-lg-7">
+                <div class="chart-card">
+                    <div class="chart-title">আইন ভিত্তিক মামলার সংখ্যা (শীর্ষ ১৫)</div>
+                    <canvas id="lawBarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- স্থানওয়ারী পাই চার্ট -->
+            <div class="col-12 col-lg-5">
+                <div class="chart-card">
+                    <div class="chart-title">অপরাধ সংঘটনের স্থান ভিত্তিক রিপোর্ট</div>
+                    <canvas id="locationPieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- চার্ট সারি ২: উপজেলাওয়ারী বার + মাসওয়ারী লাইন চার্ট -->
+        <div class="row g-4 mb-2">
+            <!-- উপজেলাওয়ারী বার চার্ট -->
+            <div class="col-12 col-md-6">
+                <div class="chart-card">
+                    <div class="chart-title">উপজেলা ভিত্তিক মামলার সংখ্যা</div>
+                    <canvas id="upazilaBarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- মাস ভিত্তিক  লাইন চার্ট -->
+            <div class="col-12 col-md-6">
+                <div class="chart-card">
+                    <div class="chart-title">মাস ভিত্তিক মামলার সংখ্যা</div>
+                    <canvas id="monthlyLineChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- সকল আইনের তালিকা (নতুন বক্স: clear HTML bar-list) -->
+        <div class="chart-card mt-4">
+            <div class="chart-title">📚 ডাটাবেজে সংরক্ষিত সকল আইনের মামলার সংখ্যা ({{ all_laws_pairs | length | convert_to_bn }} টি আইন)</div>
+            <p class="text-muted mb-3" style="font-size:0.82rem;">
+                নিচে সিস্টেমে নথিভুক্ত সকল আইন এবং প্রতিটিতে কতটি মামলা রয়েছে তা দেখানো হয়েছে।
+                
+            </p>
+
+            <input type="text" id="lawSearchInput" class="form-control mb-3"
+                   placeholder="🔍 আইনের নাম লিখে খুঁজুন...">
+
+            <div class="law-list-legend mb-2">
+                <span class="legend-chip" style="background:#d5e8d4;"></span> ০ মামলা
+                <span class="legend-chip" style="background:#82c98e;"></span> ১–২ মামলা
+                <span class="legend-chip" style="background:#27ae60;"></span> ৩–৯ মামলা
+                <span class="legend-chip" style="background:#1a6b3a;"></span> ১০+ মামলা
+            </div>
+
+            <div id="allLawsList" class="law-bar-list">
+                {% for law, count in all_laws_pairs %}
+                {% set pct = ((count / max_law_count) * 100) | round(1) if max_law_count else 0 %}
+                <div class="law-row" data-name="{{ law }}">
+                    <div class="law-row-rank">{{ loop.index | convert_to_bn }}</div>
+                    <div class="law-row-name">{{ law }}</div>
+                    <div class="law-row-bar-wrap">
+                        <div class="law-row-bar {{ 'is-zero' if count == 0 else ('is-low' if count < 3 else ('is-mid' if count < 10 else 'is-high')) }}"
+                             style="width: {{ pct if pct > 0 else 0 }}%;"></div>
+                    </div>
+                    <div class="law-row-count">{{ count | convert_to_bn }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            <p id="lawSearchEmpty" class="text-muted text-center py-3" style="display:none;">
+                কোনো আইন পাওয়া যায়নি।
+            </p>
+        </div>
+
+        <!-- আইন লিংক বক্স -->
+        <div class="law-link-box mt-3">
+            
+            <p class="mb-2 fw-bold" style="color:#2c3e50;">⚖️ মোবাইল কোর্ট আইন, ২০০৯ পড়ুন</p>
+            <a href="http://bdlaws.minlaw.gov.bd/act-1025.html" target="_blank" rel="noopener noreferrer">
+                🔗 মোবাইল কোর্ট আইন, ২০০৯ — বাংলাদেশ আইন মন্ত্রণালয়ের ওয়েবসাইট দেখুন
+            </a>
+            <p class="mt-2" style="font-size:0.82rem; color:#5d6d7e;">
+                (bdlaws.minlaw.gov.bd — বাংলাদেশ সরকারের আইন বিভাগের অফিসিয়াল পোর্টাল)
+            </p>
+        </div>
+
+    </div><!-- /container -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ---- Flask থেকে ডাটা পাস করা হচ্ছে ----
+        const lawLabels    = {{ law_labels    | tojson }};
+        const lawCounts    = {{ law_counts    | tojson }};
+        const topLaw       = {{ top_law       | tojson }};
+
+        const locLabels    = {{ location_labels | tojson }};
+        const locCounts    = {{ location_counts | tojson }};
+
+        const upzLabels    = {{ upazila_labels | tojson }};
+        const upzCounts    = {{ upazila_counts | tojson }};
+
+        const monthLabels  = {{ month_labels  | tojson }};
+        const monthCounts  = {{ month_counts  | tojson }};
+
+        // রঙ প্যালেট
+        const GREEN_COLORS = lawLabels.map(l =>
+            l === topLaw ? '#f39c12' : '#27ae60'
+        );
+
+        const PIE_COLORS = [
+            '#27ae60','#2980b9','#e67e22','#c0392b','#8e44ad',
+            '#16a085','#d35400','#1abc9c','#e74c3c','#f39c12',
+            '#2c3e50','#7f8c8d','#6c3483','#117a65','#935116'
+        ];
+
+        // সকল আইনের তালিকায় সার্চ ফিল্টার (এখন canvas নয়, plain HTML list)
+        // — Chart.js লোড হোক বা না হোক, এই অংশ যেন সবসময় কাজ করে তাই এটি উপরে রাখা হয়েছে
+        const lawSearchInput = document.getElementById('lawSearchInput');
+        const lawRows  = Array.from(document.querySelectorAll('#allLawsList .law-row'));
+        const emptyMsg = document.getElementById('lawSearchEmpty');
+
+        lawSearchInput.addEventListener('input', () => {
+            const q = lawSearchInput.value.trim();
+            let anyVisible = false;
+            lawRows.forEach(row => {
+                const match = !q || row.dataset.name.indexOf(q) !== -1;
+                row.style.display = match ? '' : 'none';
+                if (match) anyVisible = true;
+            });
+            emptyMsg.style.display = anyVisible ? 'none' : 'block';
+        });
+
+        // ১. আইনওয়ারী বার চার্ট
+        new Chart(document.getElementById('lawBarChart'), {
+            type: 'bar',
+            data: {
+                labels: lawLabels,
+                datasets: [{
+                    label: 'মামলার সংখ্যা',
+                    data: lawCounts,
+                    backgroundColor: GREEN_COLORS,
+                    borderRadius: 4,
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ` ${ctx.parsed.x} টি মামলা`
+                        }
+                    }
+                },
+                scales: {
+                    x: { beginAtZero: true, ticks: { stepSize: 1 } },
+                    y: { ticks: { font: { size: 11 } } }
+                }
+            }
+        });
+
+        // ২. স্থানওয়ারী পাই চার্ট
+        new Chart(document.getElementById('locationPieChart'), {
+            type: 'pie',
+            data: {
+                labels: locLabels,
+                datasets: [{
+                    data: locCounts,
+                    backgroundColor: PIE_COLORS.slice(0, locLabels.length),
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { font: { size: 11 }, boxWidth: 14, padding: 10 }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ` ${ctx.label}: ${ctx.parsed} টি`
+                        }
+                    }
+                }
+            }
+        });
+
+        // ৩. উপজেলাওয়ারী বার চার্ট
+        new Chart(document.getElementById('upazilaBarChart'), {
+            type: 'bar',
+            data: {
+                labels: upzLabels,
+                datasets: [{
+                    label: 'মামলার সংখ্যা',
+                    data: upzCounts,
+                    backgroundColor: '#2980b9',
+                    borderRadius: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                }
+            }
+        });
+
+        // ৪. মাসওয়ারী লাইন চার্ট
+        new Chart(document.getElementById('monthlyLineChart'), {
+            type: 'line',
+            data: {
+                labels: monthLabels,
+                datasets: [{
+                    label: 'মামলার সংখ্যা',
+                    data: monthCounts,
+                    borderColor: '#27ae60',
+                    backgroundColor: 'rgba(39,174,96,0.12)',
+                    tension: 0.35,
+                    fill: true,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#27ae60'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

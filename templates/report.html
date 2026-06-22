@@ -10,10 +10,25 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
     <style>
+        @import url('https://fonts.maateen.me/solaiman-lipi/font.css');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
+            font-family: 'SolaimanLipi', 'Noto Sans Bengali', Arial, sans-serif;
+            font-size: 14px;
+            color: #222;
+            padding: 15px;
+            background: #fff;
+        }
+        /* body {
             background-color: #f8f9fa;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        } */
 
         .table-container {
             background: white;
@@ -58,6 +73,20 @@
         .filter-inputs-grid .form-control,
         .filter-inputs-grid .form-select {
             width: 100% !important;
+        }
+
+
+        .report-summary {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        @media print {
+            .report-summary {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                margin-top: 20px;
+            }
         }
 
         /* রেসপন্সিভনেস: মোবাইল বা ছোট স্ক্রিনে যেন ৫ কলামের কারণে ভেঙে না যায় */
@@ -137,9 +166,11 @@
         <div class="container d-flex align-items-center">
             <div class="d-none d-md-block" style="width: 120px;"></div>
             <span class="navbar-brand mb-0 h1 mx-auto text-center">জেলা প্রশাসন,নওগাঁ - মোবাইল কোর্ট রিপোর্ট</span>
-            <div style="width: 120px;" class="text-end">
+            <div style="width: 250px;" class="text-end">
                 {% if current_user.is_authenticated %}
+                <a href="/analytics" class="btn btn-outline-light btn-sm">পরিসংখ্যান</a>
                 <a href="/dashboard" class="btn btn-outline-light btn-sm">ড্যাশবোর্ডে ফিরুন</a>
+                <a href="/logout" class="btn btn-danger btn-sm">লগআউট</a>
                 {% endif %}
             </div>
         </div>
@@ -192,7 +223,7 @@
                     <div>
                         <label class="form-label fw-bold text-dark small">এক্সিকিউটিভ ম্যাজিস্ট্রেটের তথ্য</label>
                         <input type="text" name="filter_magistrate" class="form-control border-success"
-                            placeholder=নাম/আই,ডি value="{{ request.args.get('filter_location', '') }}">
+                            placeholder=নাম/আই,ডি value="{{ request.args.get('filter_magistrate', '') }}">
                     </div>
 
                     <div>
@@ -212,7 +243,7 @@
                             value="{{ request.args.get('filter_id', '') }}">
                     </div>
 
-                    <div>
+                    <!-- <div>
                         <label class="form-label fw-bold text-dark small">মাস</label>
                         <select name="filter_month" class="form-select border-success searchable-select">
                             <option value="">সকল মাস</option>
@@ -227,6 +258,21 @@
                         <label class="form-label fw-bold text-dark small">বছর</label>
                         <input type="text" name="filter_year" class="form-control border-success" maxlength="4"
                             value="{{ request.args.get('filter_year', '') }}">
+                    </div> -->
+
+                    <!-- ডেট রেঞ্জ ফিল্টার -->
+                    <div>
+                        <label class="form-label fw-bold text-dark small">📅 তারিখ থেকে</label>
+                        <input type="date" name="filter_date_from" class="form-control border-primary"
+                            value="{{ request.args.get('filter_date_from', '') }}"
+                            title="এই তারিখ থেকে রিপোর্ট দেখাবে">
+                    </div>
+
+                    <div>
+                        <label class="form-label fw-bold text-dark small">📅 তারিখ পর্যন্ত</label>
+                        <input type="date" name="filter_date_to" class="form-control border-primary"
+                            value="{{ request.args.get('filter_date_to', '') }}"
+                            title="এই তারিখ পর্যন্ত রিপোর্ট দেখাবে">
                     </div>
 
                     {% if current_user.is_authenticated %}
@@ -246,6 +292,18 @@
             </form>
         </div>
 
+        {% if request.args.get('filter_date_from') or request.args.get('filter_date_to') %}
+        <div class="alert alert-primary py-2 mb-3 d-flex align-items-center gap-2">
+            <span>📅</span>
+            <span>
+                <strong>রিপোর্ট:</strong>
+                {% if request.args.get('filter_date_from') %} <b>{{ request.args.get('filter_date_from') }}</b> থেকে {% endif %}
+                {% if request.args.get('filter_date_to') %} <b>{{ request.args.get('filter_date_to') }}</b> পর্যন্ত {% endif %}
+            </span>
+            <a href="/report" class="btn btn-sm btn-outline-danger ms-auto">✕ ফিল্টার বাতিল</a>
+        </div>
+        {% endif %}
+
         <div class="table-container p-3">
             <div class="d-flex justify-content-between align-items-center mb-3 px-2">
                 <h5 class="text-success fw-bold mb-0">মোবাইল কোর্ট রেকর্ড তালিকা</h5>
@@ -255,18 +313,18 @@
                         <i class="fas fa-download me-1"></i> রিপোর্ট ডাউনলোড করুন
                     </button>
 
-               
+
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li>
-                            <a class="dropdown-item" href="{{ url_for('download_report', **request.args) }}">
-                                <i class="fas fa-file-excel text-success me-2"></i> এক্সেল (CSV) ফরম্যাট
+                            <a class="dropdown-item" href="{{ url_for('download_pdf_report', **request.args) }}">
+                                <i class="fas fa-file-pdf text-danger me-2"></i> পিডিএফ ডাউনলোড করুন
                             </a>
                         </li>
-                        <li>
+                        <!-- <li>
                             <a class="dropdown-item" href="#" onclick="window.print(); return false;">
                                 <i class="fas fa-file-pdf text-danger me-2"></i> পিডিএফ/প্রিন্ট
                             </a>
-                        </li>
+                        </li> -->
                     </ul>
                 </div>
             </div>
@@ -289,6 +347,7 @@
                             <th>কারাদণ্ডের মেয়াদ</th>
                             <th>আপিলের তথ্য</th>
                             <th>অর্থদণ্ড(টাকা)</th>
+                            <th>অর্থদণ্ড প্রাপ্ত ব্যক্তির সংখ্যা</th>
                             {% endif %}
 
 
@@ -321,74 +380,48 @@
                             <td class="text-danger fw-bold text-end">{{ r.jail_duration }}</td>
                             <td class="text-center text-primary fw-bold">{{ r.appeal_information }}</td>
                             <td class="text-center text-primary fw-bold">{{ r.fine_amount }}</td>
+                            <td class="text-center text-primary fw-bold">{{ r.fined_persons_count }}</td>
                             {% endif %}
 
                         </tr>
                         {% else %}
                         <tr>
-                            <td colspan="11" class="text-center text-muted py-5">কোনো রেকর্ড পাওয়া যায়নি।</td>
+                            <td colspan="12" class="text-center text-muted py-5">কোনো রেকর্ড পাওয়া যায়নি।</td>
                         </tr>
                         {% endfor %}
                     </tbody>
-                    <tfoot style="background-color: #e9f7ef; border-top: 2px solid #198754;">
-                        <tr class="text-center">
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
+{# tfoot removed — totals now passed from Python via render_template #}
+                </table>
+            </div>
 
-                            <td class="text-end fw-bold">সর্বমোট:</td>
+            <div class="report-summary mt-4">
+                <table class="table table-bordered">
+                    <tr>
+                        <th colspan="2" class="text-center">সারসংক্ষেপ</th>
+                    </tr>
+                    <tr>
+                        <td>মোট কোর্ট</td>
+                        <td>{{ total_courts | format_date_bn }}</td>
+                    </tr>
+                    <tr>
+                        <td>মোট মামলা</td>
+                        <td>{{ total_cases | format_date_bn }}</td>
+                    </tr>
+                    <tr>
+                        <td>মোট কারাদণ্ড (জন)</td>
+                        <td>{{ total_jail | format_date_bn }}</td>
+                    </tr>
 
-                            <td>
-                                {% set total_courts = namespace(value=0) %}
-                                {% for r in records %}
-                                {% set val =
-                                r.court_count|string|replace('০','0')|replace('১','1')|replace('২','2')|replace('৩','3')|replace('৪','4')|replace('৫','5')|replace('৬','6')|replace('৭','7')|replace('৮','8')|replace('৯','9')|int
-                                %}
-                                {% set total_courts.value = total_courts.value + val %}
-                                {% endfor %}
-                                {{ total_courts.value | format_date_bn }}
-                            </td>
-                            <td>
-                                {% set total_cases = namespace(value=0) %}
-                                {% for r in records %}
-                                {% set val =
-                                r.case_count|string|replace('০','0')|replace('১','1')|replace('২','2')|replace('৩','3')|replace('৪','4')|replace('৫','5')|replace('৬','6')|replace('৭','7')|replace('৮','8')|replace('৯','9')|int
-                                %}
-                                {% set total_cases.value = total_cases.value + val %}
-                                {% endfor %}
-                                {{ total_cases.value | format_date_bn }}
-                            </td>
-
-                            <td>
-                                {% set total_jail = namespace(value=0) %}
-                                {% for r in records %}
-                                {% set val =
-                                r.jail_count|string|replace('০','0')|replace('১','1')|replace('২','2')|replace('৩','3')|replace('৪','4')|replace('৫','5')|replace('৬','6')|replace('৭','7')|replace('৮','8')|replace('৯','9')|int
-                                %}
-                                {% set total_jail.value = total_jail.value + val %}
-                                {% endfor %}
-                                {{ total_jail.value | format_date_bn }} জন
-                            </td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            {% if current_user.is_authenticated %}
-                            <td class="text-end">
-                                {% set total_fine = namespace(value=0) %}
-                                {% for r in records %}
-                                {% set val =
-                                r.fine_amount|string|replace('০','0')|replace('১','1')|replace('২','2')|replace('৩','3')|replace('৪','4')|replace('৫','5')|replace('৬','6')|replace('৭','7')|replace('৮','8')|replace('৯','9')|int
-                                %}
-                                {% set total_fine.value = total_fine.value + val %}
-                                {% endfor %}
-                                {{ total_fine.value | format_date_bn }}
-                            </td>
-                            {% endif %}
-
-                        </tr>
-                    </tfoot>
+                    {% if current_user.is_authenticated %}
+                    <tr>
+                        <td>মোট অর্থদণ্ড (টাকা)</td>
+                        <td>{{ total_fine | format_date_bn }}</td>
+                    </tr>
+                    <tr>
+                        <td>মোট অর্থদণ্ড প্রাপ্ত ব্যক্তির সংখ্যা</td>
+                        <td>{{ total_fined_persons | format_date_bn }}</td>
+                    </tr>
+                    {% endif %}
                 </table>
             </div>
 
