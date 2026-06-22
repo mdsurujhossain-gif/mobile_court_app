@@ -3689,3 +3689,1625 @@ Traceback (most recent call last):
   File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
     raise NotFound() from None
 werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 02:46:41,641 [INFO] অ্যাপ চালু হয়েছে — মোবাইল কোর্ট সিস্টেম নওগাঁ
+2026-06-22 02:46:42,774 [INFO] অ্যাপ চালু হয়েছে — মোবাইল কোর্ট সিস্টেম নওগাঁ
+2026-06-22 02:46:47,792 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 02:46:54,961 [INFO] লগইন সফল — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 02:46:55,234 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 02:46:58,721 [ERROR] Unhandled exception: 'law_links' is undefined | path=/analytics | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/app.py", line 564, in analytics
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/suruj/mobile_court_app/templates/analytics.html", line 393, in top-level template code
+    {% set law_url = law_links.get(law) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'law_links' is undefined
+2026-06-22 02:46:58,815 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 02:47:00,365 [ERROR] Unhandled exception: 'law_links' is undefined | path=/analytics | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/app.py", line 564, in analytics
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/suruj/mobile_court_app/templates/analytics.html", line 393, in top-level template code
+    {% set law_url = law_links.get(law) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'law_links' is undefined
+2026-06-22 02:47:00,454 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 02:53:30,729 [ERROR] Unhandled exception: 'law_links' is undefined | path=/analytics | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/app.py", line 564, in analytics
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/suruj/mobile_court_app/templates/analytics.html", line 393, in top-level template code
+    {% set law_url = law_links.get(law) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'law_links' is undefined
+2026-06-22 02:53:30,939 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 02:53:32,495 [ERROR] Unhandled exception: 'law_links' is undefined | path=/analytics | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/app.py", line 564, in analytics
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/suruj/mobile_court_app/templates/analytics.html", line 393, in top-level template code
+    {% set law_url = law_links.get(law) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'law_links' is undefined
+2026-06-22 02:53:32,576 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 02:53:33,143 [ERROR] Unhandled exception: 'law_links' is undefined | path=/analytics | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/app.py", line 564, in analytics
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/suruj/mobile_court_app/templates/analytics.html", line 393, in top-level template code
+    {% set law_url = law_links.get(law) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'law_links' is undefined
+2026-06-22 02:53:33,232 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 02:53:33,545 [ERROR] Unhandled exception: 'law_links' is undefined | path=/analytics | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/app.py", line 564, in analytics
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/suruj/mobile_court_app/templates/analytics.html", line 393, in top-level template code
+    {% set law_url = law_links.get(law) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'law_links' is undefined
+2026-06-22 02:53:33,627 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:06:11,168 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:06:18,412 [INFO] লগইন সফল — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:06:18,650 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:06:19,801 [ERROR] Unhandled exception: 'law_links' is undefined | path=/analytics | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/app.py", line 564, in analytics
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/suruj/mobile_court_app/templates/analytics.html", line 393, in top-level template code
+    {% set law_url = law_links.get(law) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'law_links' is undefined
+2026-06-22 04:06:19,883 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:06:21,336 [ERROR] Unhandled exception: 'law_links' is undefined | path=/analytics | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/app.py", line 564, in analytics
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/suruj/mobile_court_app/templates/analytics.html", line 393, in top-level template code
+    {% set law_url = law_links.get(law) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'law_links' is undefined
+2026-06-22 04:06:21,422 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:06:22,413 [ERROR] Unhandled exception: 'law_links' is undefined | path=/analytics | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/app.py", line 564, in analytics
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/suruj/mobile_court_app/templates/analytics.html", line 393, in top-level template code
+    {% set law_url = law_links.get(law) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'law_links' is undefined
+2026-06-22 04:06:22,500 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:06:23,925 [ERROR] Unhandled exception: 'law_links' is undefined | path=/analytics | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/app.py", line 564, in analytics
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/suruj/mobile_court_app/templates/analytics.html", line 393, in top-level template code
+    {% set law_url = law_links.get(law) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'law_links' is undefined
+2026-06-22 04:06:24,012 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:10:28,654 [INFO] অ্যাপ চালু হয়েছে — মোবাইল কোর্ট সিস্টেম নওগাঁ
+2026-06-22 04:10:30,222 [INFO] অ্যাপ চালু হয়েছে — মোবাইল কোর্ট সিস্টেম নওগাঁ
+2026-06-22 04:10:31,989 [ERROR] Unhandled exception: 'law_links' is undefined | path=/analytics | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/app.py", line 564, in analytics
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/suruj/mobile_court_app/templates/analytics.html", line 393, in top-level template code
+    {% set law_url = law_links.get(law) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'law_links' is undefined
+2026-06-22 04:10:32,178 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:10:33,429 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:10:42,018 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:10:48,264 [INFO] লগইন সফল — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:10:48,605 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:10:57,474 [INFO] লগআউট — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:10:57,527 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:12:00,626 [INFO] অ্যাপ চালু হয়েছে — মোবাইল কোর্ট সিস্টেম নওগাঁ
+2026-06-22 04:13:03,868 [INFO] অ্যাপ চালু হয়েছে — মোবাইল কোর্ট সিস্টেম নওগাঁ
+2026-06-22 04:13:04,993 [INFO] অ্যাপ চালু হয়েছে — মোবাইল কোর্ট সিস্টেম নওগাঁ
+2026-06-22 04:13:28,082 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/admin_panel | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:13:28,296 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:13:30,218 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/admin_panel | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:13:30,302 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:13:57,597 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:14:07,841 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:14:13,655 [INFO] লগইন সফল — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:14:13,804 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:16:45,071 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:17:05,787 [INFO] লগআউট — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:17:05,850 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:17:25,996 [WARNING] ব্যর্থ লগইন চেষ্টা — ইউজারনেম: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 04:17:26,085 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:21:55,855 [WARNING] ব্যর্থ লগইন চেষ্টা — ইউজারনেম: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 04:21:55,945 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:22:01,020 [WARNING] ব্যর্থ লগইন চেষ্টা — ইউজারনেম: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 04:22:01,066 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:22:10,198 [INFO] অ্যাপ চালু হয়েছে — মোবাইল কোর্ট সিস্টেম নওগাঁ
+2026-06-22 04:22:11,458 [INFO] অ্যাপ চালু হয়েছে — মোবাইল কোর্ট সিস্টেম নওগাঁ
+2026-06-22 04:22:30,579 [WARNING] ব্যর্থ লগইন চেষ্টা — ইউজারনেম: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 04:22:30,677 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:22:43,242 [WARNING] ব্যর্থ লগইন চেষ্টা — ইউজারনেম: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 04:22:43,293 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:25:12,509 [INFO] লগইন সফল — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:25:12,689 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:25:17,819 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:25:21,000 [INFO] লগআউট — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:25:21,080 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:25:55,807 [WARNING] ব্যর্থ লগইন চেষ্টা — ইউজারনেম: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 04:25:55,857 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:26:28,009 [INFO] লগইন সফল — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:26:28,166 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:26:33,307 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:27:01,166 [INFO] অ্যাডমিন কর্তৃক পাসওয়ার্ড পরিবর্তন — লক্ষ্য ইউজার: mdsurujhossain14@gmail.com, অ্যাডমিন: jmbranch, IP: 10.0.3.2
+2026-06-22 04:27:01,235 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:27:33,612 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:27:43,814 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:27:45,654 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:27:47,467 [INFO] লগআউট — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:27:47,538 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:28:05,979 [INFO] লগইন সফল — ইউজার: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 04:28:06,082 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=mdsurujhossain14@gmail.com
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:28:26,366 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=mdsurujhossain14@gmail.com
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:30:12,205 [INFO] লগআউট — ইউজার: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 04:30:12,321 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:30:25,282 [INFO] লগইন সফল — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:30:25,485 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:30:45,755 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:38:02,944 [INFO] পাসওয়ার্ড পরিবর্তন — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:38:03,147 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:38:05,573 [INFO] লগআউট — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:38:05,631 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:38:12,988 [INFO] লগইন সফল — ইউজার: jmbranch, IP: 10.0.3.2
+2026-06-22 04:38:13,087 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:43:25,804 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=jmbranch
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:50:54,364 [INFO] অ্যাপ চালু হয়েছে — মোবাইল কোর্ট সিস্টেম নওগাঁ
+2026-06-22 04:51:05,114 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:51:21,046 [INFO] লগইন সফল — ইউজার: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 04:51:21,455 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=mdsurujhossain14@gmail.com
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:51:38,147 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=mdsurujhossain14@gmail.com
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 04:51:43,564 [INFO] ইউজার স্ট্যাটাস পরিবর্তন — 'jmbranch' → নিষ্ক্রিয়, অ্যাডমিন: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 04:51:50,544 [INFO] ইউজার স্ট্যাটাস পরিবর্তন — 'jmbranch' → সক্রিয়, অ্যাডমিন: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 04:52:02,348 [INFO] সুপার অ্যাডমিন টোগল — 'jmbranch' → সাধারণ ইউজার, অ্যাডমিন: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 05:00:39,360 [INFO] নতুন ইউজার তৈরি — 'unonaogaon@mopa.gov.bd', সুপার অ্যাডমিন: True, তৈরিকারী: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 05:00:39,506 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=mdsurujhossain14@gmail.com
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:00:53,545 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=mdsurujhossain14@gmail.com
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:00:54,962 [INFO] লগআউট — ইউজার: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 05:00:55,055 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:01:14,626 [INFO] লগইন সফল — ইউজার: unonaogaon@mopa.gov.bd, IP: 10.0.3.2
+2026-06-22 05:01:14,722 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=unonaogaon@mopa.gov.bd
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:01:21,229 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=unonaogaon@mopa.gov.bd
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:01:39,044 [INFO] লগআউট — ইউজার: unonaogaon@mopa.gov.bd, IP: 10.0.3.2
+2026-06-22 05:01:39,144 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:01:50,527 [ERROR] Unhandled exception: 429 Too Many Requests: 5 per 1 minute | path=/login | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_limiter/_limits.py", line 324, in __inner
+    self.limiter._check_request_limit(in_middleware=False, callable_name=name)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_limiter/_extension.py", line 1156, in _check_request_limit
+    raise e
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_limiter/_extension.py", line 1153, in _check_request_limit
+    self.__evaluate_limits(endpoint, all_limits)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_limiter/_extension.py", line 1137, in __evaluate_limits
+    raise RateLimitExceeded(
+flask_limiter.errors.RateLimitExceeded: 429 Too Many Requests: 5 per 1 minute
+2026-06-22 05:01:50,567 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:01:52,102 [ERROR] Unhandled exception: 429 Too Many Requests: 5 per 1 minute | path=/login | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_limiter/_limits.py", line 324, in __inner
+    self.limiter._check_request_limit(in_middleware=False, callable_name=name)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_limiter/_extension.py", line 1156, in _check_request_limit
+    raise e
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_limiter/_extension.py", line 1153, in _check_request_limit
+    self.__evaluate_limits(endpoint, all_limits)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_limiter/_extension.py", line 1137, in __evaluate_limits
+    raise RateLimitExceeded(
+flask_limiter.errors.RateLimitExceeded: 429 Too Many Requests: 5 per 1 minute
+2026-06-22 05:01:52,140 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:01:53,099 [ERROR] Unhandled exception: 429 Too Many Requests: 5 per 1 minute | path=/login | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_limiter/_limits.py", line 324, in __inner
+    self.limiter._check_request_limit(in_middleware=False, callable_name=name)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_limiter/_extension.py", line 1156, in _check_request_limit
+    raise e
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_limiter/_extension.py", line 1153, in _check_request_limit
+    self.__evaluate_limits(endpoint, all_limits)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_limiter/_extension.py", line 1137, in __evaluate_limits
+    raise RateLimitExceeded(
+flask_limiter.errors.RateLimitExceeded: 429 Too Many Requests: 5 per 1 minute
+2026-06-22 05:01:53,148 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:01:54,430 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:02:15,951 [INFO] লগইন সফল — ইউজার: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 05:02:16,116 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=mdsurujhossain14@gmail.com
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:02:29,981 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=mdsurujhossain14@gmail.com
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:02:42,429 [INFO] সুপার অ্যাডমিন টোগল — 'unonaogaon@mopa.gov.bd' → সাধারণ ইউজার, অ্যাডমিন: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 05:35:31,778 [ERROR] Unhandled exception: 400 Bad Request: The CSRF session token is missing. | path=/admin/toggle_super_admin/3 | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_wtf/csrf.py", line 286, in protect
+    validate_csrf(self._get_csrf_token())
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_wtf/csrf.py", line 105, in validate_csrf
+    raise ValidationError("The CSRF session token is missing.")
+wtforms.validators.ValidationError: The CSRF session token is missing.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_wtf/csrf.py", line 239, in csrf_protect
+    self.protect(apply_exemptions=True)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_wtf/csrf.py", line 289, in protect
+    self._error_response(e.args[0])
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_wtf/csrf.py", line 343, in _error_response
+    raise CSRFError(reason)
+flask_wtf.csrf.CSRFError: 400 Bad Request: The CSRF session token is missing.
+2026-06-22 05:35:36,590 [ERROR] Unhandled exception: 400 Bad Request: The CSRF session token is missing. | path=/admin/toggle_super_admin/3 | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_wtf/csrf.py", line 286, in protect
+    validate_csrf(self._get_csrf_token())
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_wtf/csrf.py", line 105, in validate_csrf
+    raise ValidationError("The CSRF session token is missing.")
+wtforms.validators.ValidationError: The CSRF session token is missing.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_wtf/csrf.py", line 239, in csrf_protect
+    self.protect(apply_exemptions=True)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_wtf/csrf.py", line 289, in protect
+    self._error_response(e.args[0])
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask_wtf/csrf.py", line 343, in _error_response
+    raise CSRFError(reason)
+flask_wtf.csrf.CSRFError: 400 Bad Request: The CSRF session token is missing.
+2026-06-22 05:35:38,219 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=anonymous
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:35:54,578 [INFO] লগইন সফল — ইউজার: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 05:35:54,769 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=mdsurujhossain14@gmail.com
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:35:56,226 [ERROR] Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. | path=/favicon.ico | user=mdsurujhossain14@gmail.com
+Traceback (most recent call last):
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suruj/mobile_court_app/.venv/lib64/python3.12/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-06-22 05:36:05,715 [INFO] সুপার অ্যাডমিন টোগল — 'unonaogaon@mopa.gov.bd' → সুপার অ্যাডমিন, অ্যাডমিন: mdsurujhossain14@gmail.com, IP: 10.0.3.2
+2026-06-22 05:36:11,643 [INFO] সুপার অ্যাডমিন টোগল — 'unonaogaon@mopa.gov.bd' → সাধারণ ইউজার, অ্যাডমিন: mdsurujhossain14@gmail.com, IP: 10.0.3.2

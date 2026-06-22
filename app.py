@@ -81,12 +81,18 @@ class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(50), unique=True, nullable=False)
     password_hash = db.Column(db.String(255), nullable=False)
+    is_super_admin = db.Column(db.Boolean, default=False, nullable=False)
+    is_active_user = db.Column(db.Boolean, default=True, nullable=False)
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
+
+    @property
+    def is_active(self):
+        return self.is_active_user
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -149,130 +155,6 @@ LAWS = [
  "বয়লার আইন,২০২২", "বাংলাদেশ টেলিযোগাযোগ নিয়ন্ত্রণ আইন,২০০১ এর ৬৯,৭০,৭১ ধারা", "খাদ্যদ্রব্য উৎপাদন, মজুত, স্থানান্তর,পরিবহণ, সরবরাহ, বিরতণ ও বিপণন (ক্ষতিকর কার্যক্রম প্রতিরোধ) আইন,২০২৩ ",
  "বাংলাদেশ সরকারী কর্ম কমিশন আইন,২০২৩ ", "ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন,২০২৩", "দণ্ডবিধি,১৮৬০,ধারা ২৬২", "কপিরাইট আইন,২০২৩ ", "বাংলাদেশ পানি আইন,২০১৩ "
 ]
-LAW_LINKS = {
-    "দণ্ডবিধি,১৮৬০": "http://bdlaws.minlaw.gov.bd/act-11/section-1945.html",
-    "সর্বজনীন জুয়া আইন,১৮৬৭": "http://bdlaws.minlaw.gov.bd/act-16.html",
-    "সরাই আইন,১৮৬৭": "http://bdlaws.minlaw.gov.bd/act-details-18.html",
-    "দালাল আইন,১৮৭৯": "http://bdlaws.minlaw.gov.bd/act-details-40.html",
-    "ফেরি আইন,১৮৮৫": "http://bdlaws.minlaw.gov.bd/act-54.html",
-    "রেলওয়ে আইন,১৮৯০": "http://bdlaws.minlaw.gov.bd/act-65.html",
-    "বন্দর আইন,১৯০৮": "http://bdlaws.minlaw.gov.bd/act-89.html",
-    "বিদ্যুৎ আইন,২০১৮": "http://bdlaws.minlaw.gov.bd/act-1228.html",
-    "চলচ্চিত্র আইন,১৯১৮": "http://bdlaws.minlaw.gov.bd/act-details-108.html",
-    " কিশোর ধূমপান আইন,১৯১৯": "http://bdlaws.minlaw.gov.bd/act-113.html",
-    "বিষ আইন,১৯১৯": "http://bdlaws.minlaw.gov.bd/act-details-114.html",
-    "পশু নিষ্ঠুরতা আইন,১৯২০": "http://bdlaws.minlaw.gov.bd/act-115.html",
-    "পাসপোর্ট আইন,১৯২০": "http://bdlaws.minlaw.gov.bd/act-121.html",
-    "ক্যান্টনমেন্ট আইন,২০১৮": "http://bdlaws.minlaw.gov.bd/act-1246.html",
-    "মহাসড়ক আইন,২০২১": "http://bdlaws.minlaw.gov.bd/act-1393.html",
-    "বন আইন,১৯২৭": "http://bdlaws.minlaw.gov.bd/act-144.html",
-    "শব্দ দূষণ নিয়ন্ত্রণ বিধিমালা ২০২৫": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-moef/2025/11/b482a99e-2e2c-4438-adff-d64cc42839a0.pdf",
-    "বাল্যবিবাহ নিরোধ আইন,২০১৭": "http://bdlaws.minlaw.gov.bd/act-1207.html",
-    "সর্বসাধারণের বিনোদনের স্থান আইন,১৯৩৩": "http://bdlaws.minlaw.gov.bd/act-161.html",
-    "পেট্রোলিয়াম আইন,২০১৬": "http://bdlaws.minlaw.gov.bd/act-1190.html",
-    "ফৌজদারি আইন (শিল্প এলাকা) সংশোধন আইন,১৯৪২": "http://bdlaws.minlaw.gov.bd/act-details-193.html",
-    "বন্দর সংরক্ষণ (বিশেষ ব্যবস্থা) আইন,১৯৪৮": "http://bdlaws.minlaw.gov.bd/act-details-226.html",
-    "মৎস্য সংরক্ষণ ও রক্ষণ আইন,১৯৫০": "http://bdlaws.minlaw.gov.bd/act-details-233.html",
-    "প্রবেশ নিয়ন্ত্রণ আইন,১৯৫২": "http://bdlaws.minlaw.gov.bd/act-details-251.html",
-    "ভবন নির্মাণ আইন,১৯৫২": "http://bdlaws.minlaw.gov.bd/act-254.html",
-    "অত্যাবশ্যকীয় পণ্য নিয়ন্ত্রণ আইন,১৯৫৬": "http://bdlaws.minlaw.gov.bd/act-262.html",
-    "পশু জবাই ও মাংসের মান নিয়ন্ত্রণ আইন,২০১১": "http://bdlaws.minlaw.gov.bd/act-1079.html",
-    "নিরাপদ খাদ্য আইন,২০১৩": "http://bdlaws.minlaw.gov.bd/act-1127.html",
-    "বেসামরিক বিমান চলাচল অধ্যাদেশ,১৯৬০": "http://bdlaws.minlaw.gov.bd/act-301.html",
-    "বন্দর কর্তৃপক্ষের জমি ও ভবন (দখল পুনরুদ্ধার) অধ্যাদেশ,১৯৬২": "http://bdlaws.minlaw.gov.bd/act-details-322.html",
-    "চলচ্চিত্র সেন্সরশিপ আইন,১৯৬৩": "http://bdlaws.minlaw.gov.bd/act-334.html",
-    "কৃষি পণ্য বাজার নিয়ন্ত্রণ আইন,১৯৬৪": "http://bdlaws.minlaw.gov.bd/act-details-1259.html",
-    "পাইলটেজ অধ্যাদেশ,১৯৬৯": "http://bdlaws.minlaw.gov.bd/act-details-357.html",
-    "সরকার ও স্থানীয় কর্তৃপক্ষের জমি ও ভবন (দখল পুনরুদ্ধার) অধ্যাদেশ,১৯৭০": "http://bdlaws.minlaw.gov.bd/act-363/section-20655.html",
-    "বালাইনাশক আইন ২০১৮": "http://bdlaws.minlaw.gov.bd/act-1243.html",
-    "জনপ্রতিনিধিত্ব আদেশ,১৯৭২": "http://bdlaws.minlaw.gov.bd/act-424.html",
-    "মুদ্রণযন্ত্র ও প্রকাশনা (ঘোষণা ও নিবন্ধন) আইন,১৯৭৩": "http://bdlaws.minlaw.gov.bd/act-437/part-214.html",
-    "বাংলাদেশ বন্যপ্রাণী (সংরক্ষণ) আদেশ,১৯৭৩": "http://bdlaws.minlaw.gov.bd/act-452.html",
-    "আঞ্চলিক সমুদ্র ও সামুদ্রিক অঞ্চল আইন,১৯৭৪": "http://bdlaws.minlaw.gov.bd/act-details-467.html",
-    "চট্টগ্রাম বন্দর কর্তৃপক্ষ অধ্যাদেশ,১৯৭৬": "http://bdlaws.minlaw.gov.bd/act-527.html",
-    "মংলা বন্দর কর্তৃপক্ষ আইন,২০২২": "http://bdlaws.minlaw.gov.bd/act-details-1403.html",
-    "অভ্যন্তরীণ নৌচলাচল অধ্যাদেশ,১৯৭৬": "https://mos.gov.bd/pages/laws",
-    "বীজ আইন,২০১৮ ": "http://bdlaws.minlaw.gov.bd/act-details-1227.html",
-    "নোট-বুক (নিষিদ্ধ)আইন,১৯৮০": "http://bdlaws.minlaw.gov.bd/act-598.html?lang=bn",
-    "বাংলাদেশ মেডিকেল ও ডেন্টাল কাউন্সিল আইন,২০১০": "http://bdlaws.minlaw.gov.bd/act-details-1065.html",
-    "পাবলিক পরীক্ষা (অপরাধ) আইন,১৯৮০": "http://bdlaws.minlaw.gov.bd/act-610.html",
-    "চিকিৎসা অনুশীলন ও বেসরকারি ক্লিনিক এবং পরীক্ষাগার (নিয়ন্ত্রণ) অধ্যাদেশ,১৯৮২": "http://bdlaws.minlaw.gov.bd/act-620.html",
-    "ঔষধ ও কসমেটিক্স আইন,২০২৩": "http://bdlaws.minlaw.gov.bd/act-details-1447.html",
-    "ওজন ও পরিমাপ মানদণ্ড আইন,২০১৮": "http://bdlaws.minlaw.gov.bd/act-1270.html",
-    "মৎস্য ও মৎস্যপণ্য আইন,২০২০": "http://bdlaws.minlaw.gov.bd/act-1348.html",
-    "বাংলাদেশ বণিক জাহাজ চলাচল অধ্যাদেশ,১৯৮৩": "http://bdlaws.minlaw.gov.bd/act-642.html",
-    "বাংলাদেশ ইউনানি ও আয়ুর্বেদিক চিকিৎসক অধ্যাদেশ,১৯৮৩": "http://bdlaws.minlaw.gov.bd/act-645/section-20129.html",
-    "বাংলাদেশ হোমিওপ্যাথিক চিকিৎসক অধ্যাদেশ,১৯৮৩": "http://bdlaws.minlaw.gov.bd/act-649.html",
-    "মাতৃদুগ্ধ বিকল্প (বিপণন নিয়ন্ত্রণ) অধ্যাদেশ,১৯৮৪": "http://bdlaws.minlaw.gov.bd/act-671.html",
-    "বাংলাদেশ স্ট্যান্ডার্ডস ও টেস্টিং ইনস্টিটিউশন আইন,২০১৮": "http://bdlaws.minlaw.gov.bd/act-details-1280.html",
-    "অস্থাবর সম্পত্তি হুকুম দখল আইন,১৯৮৮": "http://bdlaws.minlaw.gov.bd/act-details-713.html",
-    "ইট প্রস্তুত ও ভাটা স্থাপন (নিয়ন্ত্রণ) আইন,২০১৩": "http://bdlaws.minlaw.gov.bd/act-details-1140.html",
-    "আয়োডিন অভাবজনিত রোগ প্রতিরোধ আইন,১৯৮৯": "http://bdlaws.minlaw.gov.bd/act-details-719.html",
-    "মাদকদ্রব্য নিয়ন্ত্রণ আইন,২০১৮": "http://bdlaws.minlaw.gov.bd/act-1276.html",
-    "খনি ও খনিজ সম্পদ (নিয়ন্ত্রণ ও উন্নয়ন) আইন,১৯৯২": "http://bdlaws.minlaw.gov.bd/act-771.html",
-    "বাংলাদেশ পরিবেশ সংরক্ষণ আইন,১৯৫৬(সংশোধিত-২০১০)৫": "http://bdlaws.minlaw.gov.bd/act-details-791.html",
-    "পানি সরবরাহ ও পয়ঃনিষ্কাশন কর্তৃপক্ষ আইন,১৯৯৬": "http://bdlaws.minlaw.gov.bd/act-804.html",
-    "বিমানে-নিরাপত্তা বিরোধী অপরাধ দমন আইন,১৯৯৭": "http://bdlaws.minlaw.gov.bd/act-817.html",
-    "মানবদেহে অঙ্গ-প্রত্যঙ্গ সংযোজন আইন,১৯৯৯": "http://bdlaws.minlaw.gov.bd/act-details-828.html",
-    "এসিড নিয়ন্ত্রণ আইন,২০০২": "http://bdlaws.minlaw.gov.bd/act-882.html",
-    "নিরাপদ রক্ত পরিসঞ্চালন আইন,২০০২": "http://bdlaws.minlaw.gov.bd/act-889.html",
-    "অগ্নি প্রতিরোধ ও নির্বাপণ আইন,২০০৩": "http://bdlaws.minlaw.gov.bd/act-900.html",
-    "জন্ম ও মৃত্যু নিবন্ধন আইন,২০০৪": "http://bdlaws.minlaw.gov.bd/act-921.html",
-    "ধূমপান ও তামাকজাত দ্রব্য ব্যবহার (নিয়ন্ত্রণ) আইন,২০০৫": "http://bdlaws.minlaw.gov.bd/act-927.html",
-    "সার ব্যবস্থাপনা আইন,২০০৬": "http://bdlaws.minlaw.gov.bd/act-934.html",
-    "বাংলাদেশ অ্যাক্রেডিটেশন আইন,২০০৬": "http://bdlaws.minlaw.gov.bd/act-945.html",
-    "কেবল টেলিভিশন নেটওয়ার্ক পরিচালনা আইন,২০০৬": "http://bdlaws.minlaw.gov.bd/act-949.html",
-    "বাংলাদেশ শ্রম আইন,২০০৬": "http://bdlaws.minlaw.gov.bd/act-952.html",
-    "ভোক্তা অধিকার সংরক্ষণ আইন,২০০৯": "http://bdlaws.minlaw.gov.bd/act-1014.html",
-    "উপজেলা পরিষদ আইন,১৯৮৮": "http://bdlaws.minlaw.gov.bd/act-827.html",
-    "স্থানীয় সরকার (পৌরসভা) আইন,২০০৯": "http://bdlaws.minlaw.gov.bd/act-1024.html",
-    "স্থানীয় সরকার (সিটি কর্পোরেশন) আইন,২০০৯": "http://bdlaws.minlaw.gov.bd/act-1026.html",
-    "স্থানীয় সরকার (ইউনিয়ন পরিষদ) আইন,২০০৯": "http://bdlaws.minlaw.gov.bd/act-1027.html",
-    "পাট অধ্যাদেশ,১৯৬২": "http://bdlaws.minlaw.gov.bd/act-325.html",
-    "বাংলাদেশ জাতীয় সংগীত, পতাকা ও প্রতীক আদেশ,১৯৭২": "http://bdlaws.minlaw.gov.bd/act-418.html",
-    "বাংলাদেশ গ্যাস আইন,২০১০": "http://bdlaws.minlaw.gov.bd/act-1052.html",
-    "দণ্ডবিধি,১৮৬০,ধারা ৫০৯": "http://bdlaws.minlaw.gov.bd/act-11/section-3572.html?lang=bn",
-    "মহনগরী,বিভাগীয় শহর ও জেলা শহরের পৌর এলাকাসহ দেশের সকল পৌর এলাকার খেলার মাঠ, উন্মুক্ত স্থান, উদ্যান এবং প্রাকৃতিক জলাধার সংরক্ষণ আইন,২০০০": "http://bdlaws.minlaw.gov.bd/act-847.html",
-    "রিয়েল এস্টেট উন্নয়ন ও ব্যবস্থাপনা আইন,২০১০": "http://bdlaws.minlaw.gov.bd/act-1055.html",
-    "বায়ুমহাল ও মাটি ব্যবস্থাপনা আইন,২০১০": "http://bdlaws.minlaw.gov.bd/act-1066.html",
-    "দেওয়াল লিখন ও পোস্টার লাগানো (নিয়ন্ত্রণ) আইন,২০১২": "http://bdlaws.minlaw.gov.bd/act-details-1084.html",
-    "বন্যপ্রাণী (সংরক্ষণ ও নিরাপত্তা) আইন,২০১২": "http://bdlaws.minlaw.gov.bd/act-1102.html",
-    "দুর্যোগ ব্যবস্থাপনা আইন,২০১২": "http://bdlaws.minlaw.gov.bd/act-1103.html",
-    "পণ্যে পাটজাত মোড়কের বাধ্যতামূলক ব্যবহার আইন,২০১০": "http://bdlaws.minlaw.gov.bd/act-details-1058.html",
-    "বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন,২০১৩": "http://bdlaws.minlaw.gov.bd/act-1131.html",
-    "মৎস্যখাদ্য ও পশুখাদ্য আইন,২০১০": "http://bdlaws.minlaw.gov.bd/act-details-1029.html",
-    "মৎস্য হ্যাচারি আইন,২০১০": "http://bdlaws.minlaw.gov.bd/act-1042.html",
-    "ভবঘুরে ও নিরাশ্রয় ব্যক্তি (পুনর্বাসন) আইন,২০১১": "http://bdlaws.minlaw.gov.bd/act-1078.html",
-    "বাংলাদেশ ট্রাভেল এজেন্সি (নিবন্ধন ও নিয়ন্ত্রণ) আইন,২০১৩": "http://bdlaws.minlaw.gov.bd/act-1141.html",
-    "বাংলাদেশ হোটেল ও রেস্তোরাঁ আইন,২০১৪": "http://bdlaws.minlaw.gov.bd/act-details-1154.html",
-    "পশুরোগ আইন,২০০৫": "http://bdlaws.minlaw.gov.bd/act-details-925.html",
-    "বাংলাদেশ পশু ও পশুজাত পণ্য সঙ্গনিরোধ আইন,২০০৫": "http://bdlaws.minlaw.gov.bd/act-926.html",
-    "ভোজ্যতেলে ভিটামিন 'এ' সমৃদ্ধকরণ আইন,২০১৩": "hhttp://bdlaws.minlaw.gov.bd/act-details-1143.html",
-    "পর্নোগ্রাফি নিয়ন্ত্রণ আইন,২০১২": "http://bdlaws.minlaw.gov.bd/act-details-1091.html",
-    "কৃষি বিপণন আইন,২০১৮": "http://bdlaws.minlaw.gov.bd/act-1259.html",
-    "বিস্ফোরক আইন,১৮৮৪": "http://bdlaws.minlaw.gov.bd/act-52/section-16585.html",
-    "চট্টগ্রাম উন্নয়ন কর্তৃপক্ষ আইন,২০১৮": "http://bdlaws.minlaw.gov.bd/act-1249.html",
-    "রাজশাহী উন্নয়ন কর্তৃপক্ষ আইন,২০১৮": "http://bdlaws.minlaw.gov.bd/act-details-1225.html",
-    "খুলনা উন্নয়ন কর্তৃপক্ষ আইন,২০১৮": "http://bdlaws.minlaw.gov.bd/act-1250.html",
-    "কক্সবাজার উন্নয়ন কর্তৃপক্ষ আইন,২০১৬": "http://bdlaws.minlaw.gov.bd/act-1179.html",
-    "সংক্রামক রোগ (প্রতিরোধ, নিয়ন্ত্রণ ও নির্মূল) আইন,২০১৮": "http://bdlaws.minlaw.gov.bd/act-details-1274.html",
-    "ফরমালিন নিয়ন্ত্রণ আইন,২০১৫": "hhttp://bdlaws.minlaw.gov.bd/act-details-1158.html",
-    "বাংলাদেশ টেলিযোগাযোগ নিয়ন্ত্রণ আইন,২০০১ এর ধারা ৭০": "http://bdlaws.minlaw.gov.bd/act-857/section-33648.html",
-    "চা আইন,২০১৬": "http://bdlaws.minlaw.gov.bd/act-1195.html",
-    "বাংলাদেশ ভেটেরিনারি কাউন্সিল আইন,২০১৯": "http://bdlaws.minlaw.gov.bd/act-details-1293.html",
-    "দণ্ডবিধি,১৮৬০,ধারা ২২৮;": "http://bdlaws.minlaw.gov.bd/act-11/section-3009.html",
-    "দণ্ডবিধি,১৮৬০,ধারা ১৭০ ও ১৭১;": "http://bdlaws.minlaw.gov.bd/act-11/section-2917.html?lang=bn",
-    "বয়লার আইন,২০২২": "http://bdlaws.minlaw.gov.bd/act-1402.html",
-    "বাংলাদেশ টেলিযোগাযোগ নিয়ন্ত্রণ আইন,২০০১ এর ৬৯,৭০,৭১ ধারা": "http://bdlaws.minlaw.gov.bd/act-857/section-33647.html",
-    "খাদ্যদ্রব্য উৎপাদন, মজুত, স্থানান্তর,পরিবহণ, সরবরাহ, বিরতণ ও বিপণন (ক্ষতিকর কার্যক্রম প্রতিরোধ) আইন,২০২৩ ": "http://bdlaws.minlaw.gov.bd/act-details-1438.html",
-    "বাংলাদেশ সরকারী কর্ম কমিশন আইন,২০২৩ ": "http://bdlaws.minlaw.gov.bd/act-1419.html",
-    "ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন,২০২৩": "http://bdlaws.minlaw.gov.bd/act-details-1454.html",
-    "দণ্ডবিধি,১৮৬০,ধারা ২৬২": "http://bdlaws.minlaw.gov.bd/act-11/section-3054.html?lang=bn",
-    "কপিরাইট আইন,২০২৩ ": "http://bdlaws.minlaw.gov.bd/act-1452.html",
-    "বাংলাদেশ পানি আইন,২০১৩ ": "http://bdlaws.minlaw.gov.bd/act-1114.html",
-    "সড়ক পরিবহন আইন,২০১৮": "http://bdlaws.minlaw.gov.bd/act-1262.html"
-}
-
 DIVISIONS = ["রাজশাহী"]
 DISTRICTS = ["নওগাঁ"]
 UPAZILAS = ["নওগাঁ সদর", "বদলগাছী", "আত্রাই", "রানীনগর", "মান্দা", "মহাদেবপুর", "পোরশা", "সাপাহার", "পত্নীতলা", "নিয়ামতপুর", "ধামইরহাট"]
@@ -705,7 +587,6 @@ def analytics():
         filter_date_to   = date_to_str,
         all_laws_pairs   = all_laws_pairs,
         max_law_count    = max_law_count,
-        law_links        = LAW_LINKS,
     )
 
 # ── রেকর্ড খোঁজার API (AJAX) ─────────────────────────────────────
@@ -813,6 +694,165 @@ def delete_record(record_id):
     app.logger.warning(f"রেকর্ড ডিলিট — আইডি: {record_id}, ইউজার: {current_user.username}, IP: {request.remote_addr}")
 
     return jsonify({'success': True, 'message': f'রেকর্ড আইডি {record_id} সফলভাবে মুছে ফেলা হয়েছে!'})
+
+
+
+# ── পাসওয়ার্ড পরিবর্তন (সকল ইউজার নিজে করতে পারবেন) ─────────────
+@app.route('/change_password', methods=['GET', 'POST'])
+@login_required
+def change_password():
+    if request.method == 'POST':
+        old_password = request.form.get('old_password')
+        new_password = request.form.get('new_password')
+        confirm_password = request.form.get('confirm_password')
+
+        if not current_user.check_password(old_password):
+            flash('পুরনো পাসওয়ার্ড সঠিক নয়!', 'danger')
+            return redirect(url_for('change_password'))
+
+        if len(new_password) < 6:
+            flash('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে!', 'danger')
+            return redirect(url_for('change_password'))
+
+        if new_password != confirm_password:
+            flash('নতুন পাসওয়ার্ড ও নিশ্চিত পাসওয়ার্ড মিলছে না!', 'danger')
+            return redirect(url_for('change_password'))
+
+        current_user.set_password(new_password)
+        db.session.commit()
+        app.logger.info(f"পাসওয়ার্ড পরিবর্তন — ইউজার: {current_user.username}, IP: {request.remote_addr}")
+        flash('পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!', 'success')
+        return redirect(url_for('dashboard'))
+
+    return render_template('change_password.html')
+
+
+# ── সুপার অ্যাডমিন প্যানেল ─────────────────────────────────────────
+@app.route('/admin')
+@login_required
+def admin_panel():
+    if not current_user.is_super_admin:
+        flash('এই পাতায় প্রবেশের অনুমতি নেই!', 'danger')
+        return redirect(url_for('dashboard'))
+    users = User.query.order_by(User.id).all()
+    return render_template('admin_panel.html', users=users)
+
+
+@app.route('/admin/create_user', methods=['POST'])
+@login_required
+def admin_create_user():
+    if not current_user.is_super_admin:
+        flash('অনুমতি নেই!', 'danger')
+        return redirect(url_for('dashboard'))
+
+    username = request.form.get('username', '').strip()
+    password = request.form.get('password', '')
+    is_super_admin = request.form.get('is_super_admin') == 'on'
+
+    if not username or not password:
+        flash('ইউজারনেম ও পাসওয়ার্ড আবশ্যক!', 'danger')
+        return redirect(url_for('admin_panel'))
+
+    if len(password) < 6:
+        flash('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে!', 'danger')
+        return redirect(url_for('admin_panel'))
+
+    if User.query.filter_by(username=username).first():
+        flash(f'"{username}" ইউজারনেমটি আগেই নেওয়া আছে!', 'danger')
+        return redirect(url_for('admin_panel'))
+
+    new_user = User(username=username, is_super_admin=is_super_admin)
+    new_user.set_password(password)
+    db.session.add(new_user)
+    db.session.commit()
+    app.logger.info(f"নতুন ইউজার তৈরি — '{username}', সুপার অ্যাডমিন: {is_super_admin}, তৈরিকারী: {current_user.username}, IP: {request.remote_addr}")
+    flash(f'ইউজার "{username}" সফলভাবে তৈরি হয়েছে!', 'success')
+    return redirect(url_for('admin_panel'))
+
+
+@app.route('/admin/change_password/<int:user_id>', methods=['POST'])
+@login_required
+def admin_change_password(user_id):
+    if not current_user.is_super_admin:
+        flash('অনুমতি নেই!', 'danger')
+        return redirect(url_for('dashboard'))
+
+    user = User.query.get(user_id)
+    if not user:
+        flash('ইউজার পাওয়া যায়নি!', 'danger')
+        return redirect(url_for('admin_panel'))
+
+    new_password = request.form.get('new_password', '')
+    if len(new_password) < 6:
+        flash('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে!', 'danger')
+        return redirect(url_for('admin_panel'))
+
+    user.set_password(new_password)
+    db.session.commit()
+    app.logger.info(f"অ্যাডমিন কর্তৃক পাসওয়ার্ড পরিবর্তন — লক্ষ্য ইউজার: {user.username}, অ্যাডমিন: {current_user.username}, IP: {request.remote_addr}")
+    flash(f'"{user.username}"-এর পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!', 'success')
+    return redirect(url_for('admin_panel'))
+
+
+@app.route('/admin/delete_user/<int:user_id>', methods=['POST'])
+@login_required
+def admin_delete_user(user_id):
+    if not current_user.is_super_admin:
+        flash('অনুমতি নেই!', 'danger')
+        return redirect(url_for('dashboard'))
+
+    if user_id == current_user.id:
+        flash('নিজেকে মুছে ফেলা যাবে না!', 'danger')
+        return redirect(url_for('admin_panel'))
+
+    user = User.query.get(user_id)
+    if not user:
+        flash('ইউজার পাওয়া যায়নি!', 'danger')
+        return redirect(url_for('admin_panel'))
+
+    username = user.username
+    db.session.delete(user)
+    db.session.commit()
+    app.logger.warning(f"ইউজার ডিলিট — '{username}', অ্যাডমিন: {current_user.username}, IP: {request.remote_addr}")
+    flash(f'ইউজার "{username}" সফলভাবে মুছে ফেলা হয়েছে!', 'success')
+    return redirect(url_for('admin_panel'))
+
+
+
+# ── অ্যাডমিন: ইউজার active/inactive টোগল (AJAX) ──────────────────
+@app.route('/admin/toggle_active/<int:user_id>', methods=['POST'])
+@login_required
+def admin_toggle_active(user_id):
+    if not current_user.is_super_admin:
+        return jsonify({'success': False, 'message': 'অনুমতি নেই!'}), 403
+    if user_id == current_user.id:
+        return jsonify({'success': False, 'message': 'নিজেকে নিষ্ক্রিয় করা যাবে না!'}), 400
+    user = User.query.get(user_id)
+    if not user:
+        return jsonify({'success': False, 'message': 'ইউজার পাওয়া যায়নি!'}), 404
+    user.is_active_user = not user.is_active_user
+    db.session.commit()
+    state = 'সক্রিয়' if user.is_active_user else 'নিষ্ক্রিয়'
+    app.logger.info(f"ইউজার স্ট্যাটাস পরিবর্তন — '{user.username}' → {state}, অ্যাডমিন: {current_user.username}, IP: {request.remote_addr}")
+    return jsonify({'success': True, 'is_active': user.is_active_user})
+
+
+# ── অ্যাডমিন: সুপার অ্যাডমিন টোগল (AJAX) ────────────────────────
+@app.route('/admin/toggle_super_admin/<int:user_id>', methods=['POST'])
+@login_required
+def admin_toggle_super_admin(user_id):
+    if not current_user.is_super_admin:
+        return jsonify({'success': False, 'message': 'অনুমতি নেই!'}), 403
+    if user_id == current_user.id:
+        return jsonify({'success': False, 'message': 'নিজের ভূমিকা পরিবর্তন করা যাবে না!'}), 400
+    user = User.query.get(user_id)
+    if not user:
+        return jsonify({'success': False, 'message': 'ইউজার পাওয়া যায়নি!'}), 404
+    user.is_super_admin = not user.is_super_admin
+    db.session.commit()
+    state = 'সুপার অ্যাডমিন' if user.is_super_admin else 'সাধারণ ইউজার'
+    app.logger.info(f"সুপার অ্যাডমিন টোগল — '{user.username}' → {state}, অ্যাডমিন: {current_user.username}, IP: {request.remote_addr}")
+    return jsonify({'success': True, 'is_super_admin': user.is_super_admin})
 
 
 @app.route('/logout')

@@ -31,13 +31,22 @@
 
 <body>
     <nav class="navbar navbar-dark bg-success shadow-sm mb-4">
-        <div class="container d-flex justify-content-between align-items-center">
-            <div style="width: 200px;" class="d-none d-md-block"></div>
+        <div class="container d-flex align-items-center">
+            <div class="d-none d-md-block" style="min-width:140px;">
+                <span class="badge bg-white text-success fw-bold" style="font-size:0.78rem; padding:5px 10px; border-radius:20px;">
+                    👤 {{ current_user.username }}
+                </span>
+            </div>
             <span class="navbar-brand mb-0 h1 text-center mx-auto">মোবাইল কোর্ট পোর্টাল নওগাঁ</span>
-            <div style="width: 250px;" class="text-end">
+            <div class="text-end" style="min-width:320px;">
                 <a href="/analytics" class="btn btn-outline-light btn-sm">পরিসংখ্যান</a>
                 <a href="/report" class="btn btn-outline-light btn-sm">রিপোর্ট</a>
                 <a href="/logout" class="btn btn-danger btn-sm">লগআউট</a>
+                {% if current_user.is_super_admin %}
+                <a href="/admin" class="btn btn-warning btn-sm fw-bold">⚙️ অ্যাডমিন প্যানেল</a>
+                {% else %}
+                <a href="/change_password" class="btn btn-outline-light btn-sm">🔑 পাসওয়ার্ড</a>
+                {% endif %}
             </div>
         </div>
     </nav>
