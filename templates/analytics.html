@@ -262,6 +262,7 @@
                         <input type="date" name="filter_date_to" class="form-control border-primary"
                             value="{{ filter_date_to }}">
                     </div>
+            
                     <div class="col-6 col-md-2">
                         <button type="submit" class="btn btn-primary w-100">
                             🔍 প্রয়োগ করুন
@@ -274,12 +275,13 @@
                     </div>
                 </form>
 
-                {% if filter_date_from or filter_date_to %}
+                {% if filter_date_from or filter_date_to or filter_nid_mobile %}
                 <div class="alert alert-primary py-2 mt-3 mb-0">
                     <strong>সক্রিয় ফিল্টার:</strong>
                     {% if filter_date_from %}<b>{{ filter_date_from }}</b> থেকে {% endif %}
                     {% if filter_date_to %}<b>{{ filter_date_to }}</b> পর্যন্ত{% endif %}
-                    — নিচের সকল গ্রাফ এই তারিখ পরিসরের উপর ভিত্তি করে তৈরি।
+                    {% if filter_nid_mobile %} — এনআইডি/মোবাইল নং: <b>{{ filter_nid_mobile }}</b>{% endif %}
+                    — নিচের সকল গ্রাফ এই ফিল্টারের উপর ভিত্তি করে তৈরি।
                 </div>
                 {% endif %}
             </div>

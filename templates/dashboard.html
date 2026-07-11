@@ -172,6 +172,20 @@
                                 placeholder="নাম,জাতীয় পরিচয় পত্র, পিতা-মাতা/স্বামীর নাম এবং পূর্ণ ঠিকানা"></textarea>
                         </div>
 
+                        <!-- এনআইডি নম্বর -->
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold text-dark">এনআইডি নম্বর</label>
+                            <input type="text" name="nid_number" class="form-control border-success"
+                                placeholder="জাতীয় পরিচয় পত্র নম্বর">
+                        </div>
+
+                        <!-- মোবাইল নম্বর -->
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold text-dark">মোবাইল নম্বর</label>
+                            <input type="text" name="mobile_number" class="form-control border-success"
+                                placeholder="মোবাইল নম্বর" maxlength="11">
+                        </div>
+
                         <!-- মোবাইল কোর্ট পরিচালনার তারিখ -->
                         <div class="col-md-3 mb-3">
                             <label class="form-label fw-bold">মোবাইল কোর্ট পরিচালনার তারিখ<span
@@ -347,6 +361,14 @@
                             <textarea name="accused_info" id="edit_accused_info" class="form-control border-warning" rows="2" required></textarea>
                         </div>
                         <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">এনআইডি নম্বর</label>
+                            <input type="text" name="nid_number" id="edit_nid_number" class="form-control border-warning">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">মোবাইল নম্বর</label>
+                            <input type="text" name="mobile_number" id="edit_mobile_number" class="form-control border-warning" maxlength="11">
+                        </div>
+                        <div class="col-md-3 mb-3">
                             <label class="form-label fw-bold">মোবাইল কোর্ট পরিচালনার তারিখ<span class="text-danger">*</span></label>
                             <input type="date" name="court_date" id="edit_court_date" class="form-control border-warning" required>
                         </div>
@@ -385,6 +407,8 @@
                     <div class="col-md-3"><span class="text-muted">অর্থদণ্ড প্রাপ্ত ব্যক্তি:</span> <strong id="del_fined_persons">—</strong></div>
                     <div class="col-md-3"><span class="text-muted">কারাদণ্ড:</span> <strong id="del_jail">—</strong></div>
                     <div class="col-12"><span class="text-muted">আসামীর তথ্য:</span><br><strong id="del_accused">—</strong></div>
+                    <div class="col-md-4"><span class="text-muted">এনআইডি নম্বর:</span><br><strong id="del_nid">—</strong></div>
+                    <div class="col-md-4"><span class="text-muted">মোবাইল নম্বর:</span><br><strong id="del_mobile">—</strong></div>
                 </div>
             </div>
             <div class="card-footer bg-white py-3 px-4">
@@ -474,6 +498,8 @@
                     document.getElementById('edit_jail_duration').value   = data.jail_duration || '';
                     document.getElementById('edit_appeal_info').value     = data.appeal_information || '';
                     document.getElementById('edit_accused_info').value    = data.accused_info || '';
+                    document.getElementById('edit_nid_number').value      = data.nid_number || '';
+                    document.getElementById('edit_mobile_number').value   = data.mobile_number || '';
                     document.getElementById('edit_court_date').value      = data.court_date || '';
 
                     // select ফিল্ড সেট করা
@@ -572,6 +598,8 @@
                     document.getElementById('del_fined_persons').textContent = data.fined_persons_count || '—';
                     document.getElementById('del_jail').textContent       = data.jail_count || '—';
                     document.getElementById('del_accused').textContent    = data.accused_info || '—';
+                    document.getElementById('del_nid').textContent        = data.nid_number || '—';
+                    document.getElementById('del_mobile').textContent     = data.mobile_number || '—';
 
                     wrapper.style.display = 'block';
                     wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });

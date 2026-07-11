@@ -281,6 +281,12 @@
                         <input type="text" name="filter_accused_info" class="form-control border-success" maxlength="30"
                             value="{{ request.args.get('filter_accused_info', '') }}">
                     </div>
+                    <div>
+                        <label class="form-label fw-bold text-dark small">এনআইডি/মোবাইল নং</label>
+                        <input type="text" name="filter_nid_mobile" class="form-control border-success" maxlength="30"
+                            placeholder="এনআইডি বা মোবাইল নং লিখে খুঁজুন"
+                            value="{{ request.args.get('filter_nid_mobile', '') }}">
+                    </div>
                     {% endif %}
                 </div>
 
@@ -344,6 +350,9 @@
                             <th>কারাদণ্ড সংখ্যা</th>
                             {% if current_user.is_authenticated %}
                             <th>আসামীর তথ্য</th>
+                            <th>এন,আই,ডি নং</th>
+                            <th>মোবাইল নং</th>
+
                             <th>কারাদণ্ডের মেয়াদ</th>
                             <th>আপিলের তথ্য</th>
                             <th>অর্থদণ্ড(টাকা)</th>
@@ -376,9 +385,13 @@
                             <td class="text-center text-primary fw-bold">{{ r.jail_count }}</td>
                             {% if current_user.is_authenticated %}
                             <td class="text-center text-primary fw-bold">{{ r.accused_info }}</td>
+                            <td class="text-center text-primary fw-bold">{{ r.nid_number }}</td>
+                            <td class="text-center text-primary fw-bold">{{ r.mobile_number }}</td>
 
                             <td class="text-danger fw-bold text-end">{{ r.jail_duration }}</td>
                             <td class="text-center text-primary fw-bold">{{ r.appeal_information }}</td>
+                            
+
                             <td class="text-center text-primary fw-bold">{{ r.fine_amount }}</td>
                             <td class="text-center text-primary fw-bold">{{ r.fined_persons_count }}</td>
                             {% endif %}
@@ -386,7 +399,7 @@
                         </tr>
                         {% else %}
                         <tr>
-                            <td colspan="12" class="text-center text-muted py-5">কোনো রেকর্ড পাওয়া যায়নি।</td>
+                            <td colspan="14" class="text-center text-muted py-5">কোনো রেকর্ড পাওয়া যায়নি।</td>
                         </tr>
                         {% endfor %}
                     </tbody>

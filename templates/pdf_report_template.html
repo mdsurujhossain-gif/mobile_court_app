@@ -91,10 +91,12 @@
         col.c-court-count { width: 4%; }
         col.c-case-count  { width: 4%; }
         col.c-jail-count  { width: 4%; }
-        col.c-accused     { width: 18%; }
-        col.c-jail-dur    { width: 9%; }
-        col.c-appeal      { width: 7%; }
-        col.c-fine        { width: 7%; }
+        col.c-accused     { width: 12%; }
+        col.c-nid         { width: 6%; }
+        col.c-mobile      { width: 6%; }
+        col.c-jail-dur    { width: 7%; }
+        col.c-appeal      { width: 5%; }
+        col.c-fine        { width: 5%; }
 
         table.main-table th,
         table.main-table td {
@@ -171,8 +173,8 @@
             </tr>
             <tr>
                 <td><span class="flabel">আসামীর তথ্য: </span>{{ f_accused if f_accused else '—' }}</td>
+                <td><span class="flabel">এনআইডি/মোবাইল নং: </span>{{ f_nid_mobile if f_nid_mobile else '—' }}</td>
                 <td><span class="flabel">মোট রেকর্ড: </span>{{ records | length | convert_to_bn }}</td>
-                <td></td>
             </tr>
         </table>
     </div>
@@ -189,6 +191,8 @@
             <col class="c-case-count">
             <col class="c-jail-count">
             <col class="c-accused">
+            <col class="c-nid">
+            <col class="c-mobile">
             <col class="c-jail-dur">
             <col class="c-appeal">
             <col class="c-fine">
@@ -207,6 +211,8 @@
                 <th>কারাদণ্ড সংখ্যা</th>
                 {% if current_user.is_authenticated %}
                     <th>আসামীর তথ্য</th>
+                    <th>এনআইডি নং</th>
+                    <th>মোবাইল নং</th>
                     <th>কারাদণ্ডের মেয়াদ</th>
                     <th>আপিলের তথ্য</th>
                     <th>অর্থদণ্ড (টাকা)</th>
@@ -233,6 +239,8 @@
                 <td>{{ r.jail_count or '০' }}</td>
                 {% if current_user.is_authenticated %}
                     <td class="left">{{ r.accused_info or '—' }}</td>
+                    <td class="left">{{ r.nid_number or '—' }}</td>
+                    <td class="left">{{ r.mobile_number or '—' }}</td>
                     <td class="left">{{ r.jail_duration or '—' }}</td>
                     <td class="left">{{ r.appeal_information or '—' }}</td>
                     <td class="fine-cell">{{ r.fine_amount or '০' }}</td>

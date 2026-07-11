@@ -109,6 +109,8 @@ class CourtRecord(db.Model):
     jail_count = db.Column(db.String(20))
     court_location = db.Column(db.String(255))
     accused_info = db.Column(db.Text)  
+    nid_number = db.Column(db.String(50))
+    mobile_number = db.Column(db.String(50))
     appeal_information = db.Column(db.Text)
     jail_duration = db.Column(db.Text)
     court_date = db.Column(db.Date) 
@@ -362,6 +364,8 @@ def dashboard():
             fined_persons_count=convert_to_bn(request.form.get('fined_persons_count')),
             jail_count=convert_to_bn(request.form.get('jail_count')),
             accused_info=request.form.get('accused_info'),
+            nid_number=convert_to_bn(request.form.get('nid_number')),
+            mobile_number=convert_to_bn(request.form.get('mobile_number')),
             appeal_information = request.form.get('appeal_info'),
             jail_duration = request.form.get('jail_duration'), 
             court_date=datetime.strptime(date_str, '%Y-%m-%d').date()
@@ -390,6 +394,7 @@ def build_filtered_query(args):
     upazila = args.get('filter_upazila')
     law = args.get('filter_law')
     accused = args.get('filter_accused_info')
+    nid_mobile = args.get('filter_nid_mobile')
     location = args.get('filter_location')
     jailed_duration = args.get('filter_jailed_duration')
     date_from = args.get('filter_date_from', '').strip()
@@ -437,6 +442,16 @@ def build_filtered_query(args):
 
     if accused and accused.strip() != "":
         query = query.filter(CourtRecord.accused_info.contains(accused))
+
+    if nid_mobile and nid_mobile.strip() != "":
+        raw_term = nid_mobile.strip()
+        bn_term = convert_to_bn(raw_term)
+        query = query.filter(db.or_(
+            CourtRecord.nid_number.contains(raw_term),
+            CourtRecord.nid_number.contains(bn_term),
+            CourtRecord.mobile_number.contains(raw_term),
+            CourtRecord.mobile_number.contains(bn_term),
+        ))
 
     if magistrate and magistrate.strip() != "":
         query = query.filter(CourtRecord.magistrate_info.contains(magistrate))
@@ -523,12 +538,13 @@ def download_report():
     writer.writerow([f"উপজেলা: {f_upazila}", f"মাস: {f_month}", f"বছর: {convert_to_bn(f_year) if f_year != 'সকল বছর' else f_year}"])
     writer.writerow([]) 
 
-    writer.writerow(["ক্রমিক নং", "বিভাগ", "জেলা", "উপজেলা", "আইনের নাম", "আদালতের সংখ্যা", "মামলার সংখ্যা", "জরিমানার পরিমাণ (টাকা)", "অর্থদণ্ড প্রাপ্ত ব্যক্তির সংখ্যা", "কারাদণ্ড সংখ্যা", "মাস", "বছর"])
+    writer.writerow(["ক্রমিক নং", "বিভাগ", "জেলা", "উপজেলা", "আইনের নাম", "আদালতের সংখ্যা", "মামলার সংখ্যা", "জরিমানার পরিমাণ (টাকা)", "অর্থদণ্ড প্রাপ্ত ব্যক্তির সংখ্যা", "কারাদণ্ড সংখ্যা", "এনআইডি নং", "মোবাইল নং", "মাস", "বছর"])
 
     for index, record in enumerate(records, start=1):
         writer.writerow([
             convert_to_bn(index), record.division, record.district, record.upazila, record.law_name,
             record.court_count, record.case_count, record.fine_amount, record.fined_persons_count, record.jail_count,
+            record.nid_number or "", record.mobile_number or "",
             format_date_bn(record.court_date) if record.court_date else "", record.court_date.year if record.court_date else ""
         ])
 
@@ -551,6 +567,7 @@ def download_pdf_report():
     f_law        = request.args.get('filter_law',         '')
     f_id         = request.args.get('filter_id',          '')
     f_accused    = request.args.get('filter_accused_info','')
+    f_nid_mobile = request.args.get('filter_nid_mobile','')
 
     records = build_filtered_query(request.args).all()
 
@@ -582,6 +599,7 @@ def download_pdf_report():
         f_law=f_law,
         f_id=f_id,
         f_accused=f_accused,
+        f_nid_mobile=f_nid_mobile,
         total_courts=convert_to_bn(total_courts),
         total_cases=convert_to_bn(total_cases),
         total_jail=convert_to_bn(total_jail),
@@ -602,6 +620,7 @@ def analytics():
 
     date_from_str = request.args.get('filter_date_from', '').strip()
     date_to_str   = request.args.get('filter_date_to', '').strip()
+    nid_mobile_str = request.args.get('filter_nid_mobile', '').strip()
 
     # ডেট রেঞ্জ না থাকলে সব রেকর্ড; থাকলে ফিল্টার করা
     query = CourtRecord.query
@@ -612,6 +631,15 @@ def analytics():
             query = query.filter(CourtRecord.court_date <= datetime.strptime(date_to_str, '%Y-%m-%d').date())
     except ValueError:
         pass
+
+    if nid_mobile_str:
+        bn_term = convert_to_bn(nid_mobile_str)
+        query = query.filter(db.or_(
+            CourtRecord.nid_number.contains(nid_mobile_str),
+            CourtRecord.nid_number.contains(bn_term),
+            CourtRecord.mobile_number.contains(nid_mobile_str),
+            CourtRecord.mobile_number.contains(bn_term),
+        ))
 
     records = query.all()
 
@@ -710,6 +738,7 @@ def analytics():
         month_counts    = month_counts,
         filter_date_from = date_from_str,
         filter_date_to   = date_to_str,
+        filter_nid_mobile = nid_mobile_str,
         all_laws_pairs   = all_laws_pairs,
         max_law_count    = max_law_count,
         law_links        = LAW_LINKS,
@@ -739,6 +768,8 @@ def get_record(record_id):
         'jail_duration':      record.jail_duration,
         'appeal_information': record.appeal_information,
         'accused_info':       record.accused_info,
+        'nid_number':         record.nid_number,
+        'mobile_number':      record.mobile_number,
         # তারিখ HTML date input-এর জন্য YYYY-MM-DD ফরম্যাটে
         'court_date': record.court_date.strftime('%Y-%m-%d') if record.court_date else '',
     })
@@ -771,6 +802,8 @@ def edit_record():
     record.jail_duration      = request.form.get('jail_duration')
     record.appeal_information = request.form.get('appeal_info')
     record.accused_info       = request.form.get('accused_info')
+    record.nid_number         = convert_to_bn(request.form.get('nid_number'))
+    record.mobile_number      = convert_to_bn(request.form.get('mobile_number'))
 
     if date_str:
         record.court_date = datetime.strptime(date_str, '%Y-%m-%d').date()
@@ -802,6 +835,8 @@ def preview_record(record_id):
         'fined_persons_count': record.fined_persons_count,
         'jail_count':      record.jail_count,
         'accused_info':    record.accused_info,
+        'nid_number':      record.nid_number,
+        'mobile_number':   record.mobile_number,
         'court_date':      record.court_date.strftime('%d/%m/%Y') if record.court_date else '',
     })
 
